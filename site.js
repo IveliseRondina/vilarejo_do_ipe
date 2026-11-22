@@ -5,7 +5,6 @@
 
   const nav = [
     ["inicio", "Início", "index.html"],
-    ["sobre", "Sobre nós", "sobre-nos.html"],
     ["escola", "A Escola", "escola.html"],
     ["proposta", "Proposta Pedagógica", "proposta-pedagogica.html"],
     ["espacos", "Nossos Espaços", "espacos.html"]
@@ -97,6 +96,24 @@
       <circle cx="20.5" cy="15.5" r="5.4"/>
       <path d="M11 38v-4.5c0-5.2 4.2-9 9.5-9s9.5 3.8 9.5 9V38"/>
       <path class="accent-rays" d="M32 13l4.5-3.5M34.5 20.5h5.5M32.5 27.5l4.2 2.8"/>
+    </svg>`,
+    sprout: `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 38V22"/>
+      <path d="M24 25C24 16 17 11 10 12C10 20 15 26 24 25Z"/>
+      <path d="M24 23C24 15 31 10 38 11C38 19 33 24 24 23Z"/>
+    </svg>`,
+    listenLeaf: `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M36 11C20 12 12 20 12 31c0 4 3 7 7 7 11 0 17-9 17-27Z"/>
+      <path d="M10 39c6-10 12-15 21-20"/>
+    </svg>`,
+    sun: `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="7.5"/>
+      <path d="M24 9v4.5M24 34.5V39M9 24h4.5M34.5 24H39M13.4 13.4l3.2 3.2M31.4 31.4l3.2 3.2M34.6 13.4l-3.2 3.2M16.6 31.4l-3.2 3.2"/>
+    </svg>`,
+    tree: `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 39V25"/>
+      <path d="M24 31l-5-4M24 29l5-4"/>
+      <path d="M16 29c-4.5-.5-7.5-3.8-7.5-8 0-3.7 2.5-6.8 6-7.6C15.8 9.8 19.5 7.5 24 7.5c4.5 0 8.2 2.3 9.5 5.9 3.5.8 6 3.9 6 7.6 0 4.2-3 7.5-7.5 8"/>
     </svg>`
   })[name] || "";
 
@@ -285,13 +302,15 @@
     return `<a class="button" href="${formUrl}" target="_blank" rel="noopener noreferrer">${uiIcon("calendar")}<span>${label}</span>${uiIcon("chevron")}</a>`;
   };
 
+  const usesVerticalHeader = page === "inicio" || page === "escola" || page === "sobre";
+
   const header = () => `
-    <header class="header${page === "inicio" ? " header-home" : ""}">
+    <header class="header${usesVerticalHeader ? " header-home" : ""}">
       <a class="brand" href="index.html" aria-label="Vilarejo do Ipê, início">
-        <img src="${page === "inicio" ? "images/logo.jpeg" : "images/logo_horizontal.png"}" alt="Vilarejo do Ipê Educação Infantil" />
+        <img src="${usesVerticalHeader ? "images/logo.jpeg" : "images/logo_horizontal.png"}" alt="Vilarejo do Ipê Educação Infantil" />
       </a>
       <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">${uiIcon("menu")}</button>
-      <nav>${nav.map(([id, label, url]) => `<a class="${page === id ? "active" : ""}" href="${url}">${label}</a>`).join("")}</nav>
+      <nav>${nav.map(([id, label, url]) => `<a class="${(page === id || (page === "sobre" && id === "escola")) ? "active" : ""}" href="${url}">${label}</a>`).join("")}</nav>
       ${cta("Agende uma visita", "plain")}
     </header>`;
 
@@ -444,7 +463,7 @@
           <div class="home-about-copy">
             <h2>Sobre nós</h2>
             <p><strong>O Vilarejo do Ipê</strong> é uma escola de educação infantil criada para ser uma extensão do cuidado, do afeto e do respeito que cada criança vivencia em sua casa. Nascemos do desejo de construir uma comunidade escolar próxima, acolhedora e verdadeiramente comprometida com as singularidades das infâncias.</p>
-            <a class="outline-link" href="sobre-nos.html"><span>Conheça nossa história</span>${uiIcon("chevron")}</a>
+            <a class="outline-link" href="escola.html"><span>Conheça nossa história</span>${uiIcon("chevron")}</a>
           </div>
           <aside class="home-quote">
             <span class="quote-mark" aria-hidden="true">“</span>
@@ -519,8 +538,161 @@
       ${footer()}
     </main>`;
 
-  /* Páginas liberadas no ar — adicione os IDs ("sobre", "escola", "proposta", "espacos") conforme ficarem prontas. */
-  const livePages = new Set(["inicio"]);
+  const escolaVisitBanner = () => `
+    <section class="home-visit escola-visit">
+      <svg class="home-wave home-wave-top" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M760 32 C1030 56 1255 18 1440 32 L1440 78 C1255 46 1045 72 760 32 Z" fill="#efb5a1" opacity="0.9"/>
+        <path d="M0 58 C260 14 520 6 820 34 C1070 56 1265 18 1440 32 L1440 0 L0 0 Z" fill="#ffffff"/>
+      </svg>
+      ${visitLeftFoliage()}
+      <div class="home-visit-inner">
+        <div class="home-visit-copy">
+          <h2>Venha conhecer nossa escola!</h2>
+          <p>Agende uma visita e descubra de perto como é viver a infância no Vilarejo do Ipê.<br>Será um prazer receber sua família!</p>
+          ${visitFlourishSvg()}
+        </div>
+        <div class="home-visit-cta">
+          ${cta()}
+        </div>
+        <div class="home-script">
+          <p>Infâncias<br>que florescem ${handHeart("script-heart-sm")}</p>
+          ${handUnderline("script-underline-sm")}
+        </div>
+      </div>
+      <svg class="home-wave home-wave-bottom" viewBox="0 0 1440 136" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 46 C260 76 540 80 840 56 C1095 36 1285 16 1440 4 L1440 136 L0 136 Z" fill="#f7ce87"/>
+        <path d="M980 96 C1130 62 1295 32 1440 18 L1440 136 L920 136 Z" fill="#c3d6df"/>
+        <path d="M0 102 C160 60 320 66 500 98 C710 134 980 124 1200 104 C1310 94 1390 84 1440 76 L1440 136 L0 136 Z" fill="#ffffff"/>
+      </svg>
+      ${visitBotanical()}
+    </section>
+    ${siteFooter()}`;
+
+  const escolaMain = () => `
+    <main class="home escola-page">
+      ${svgDefs()}
+      <section class="escola-hero">
+        <div class="escola-hero-copy">
+          <span class="eyebrow">A Escola</span>
+          <h1>Um espaço<br><em>para crescer<br>com sentido</em></h1>
+          <p>Uma escola feita de encontros, natureza e respeito ao tempo da infância — onde cada detalhe é pensado para acolher e inspirar.</p>
+          <i class="escola-accent-bar" aria-hidden="true"></i>
+          ${cta()}
+        </div>
+        <div class="escola-hero-image">
+          <img class="escola-hero-subject" src="images/Casa Aconchegante entre Flores Douradas.png" alt="Fachada acolhedora do Vilarejo do Ipê cercada por flores de ipê amarelo e árvores" />
+          <div class="escola-hero-left-fade" aria-hidden="true"></div>
+          <div class="escola-hero-note">
+            <p>Natureza<br>também<br>educa ${handHeart("hero-heart")}</p>
+            ${handUnderline("hero-underline")}
+          </div>
+        </div>
+        <svg class="wave-escola-hero-bottom" viewBox="0 0 1440 108" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M510 92 C600 32 710 20 825 68 L825 108 L480 108 Z" fill="#c3d6df" opacity="0.82"/>
+          <path d="M1070 84 C1205 54 1330 24 1440 4 L1440 108 L1020 108 Z" fill="#efb5a1" opacity="0.88"/>
+          <path d="M0 44 C260 72 540 76 820 66 C1085 56 1280 28 1440 54 L1440 108 L0 108 Z" fill="#ffffff"/>
+        </svg>
+      </section>
+
+      <section class="escola-story">
+        <div class="home-container home-about-grid escola-story-grid">
+          <div class="escola-story-copy">
+            <h2>Um lugar de infância</h2>
+            <p><strong>O Vilarejo do Ipê</strong> é uma escola de educação infantil que nasce do desejo de ser uma extensão do cuidado, do afeto e do respeito que cada criança vivencia em seu lar. Acreditamos na construção de uma comunidade escolar próxima, acolhedora e genuinamente comprometida com as singularidades de cada infância, na qual gestão, equipe pedagógica e famílias caminham juntas, cultivando relações pautadas pela confiança, pelo diálogo e pela transparência.</p>
+            <p>Honrar o tempo da infância é o que inspira o nosso olhar e orienta a nossa prática. Entendemos a escola como um lugar de vida, encontros, relações e descobertas, onde crescer é um processo que acontece naturalmente, no tempo de cada criança, e que pede presença, escuta sensível e ambientes cuidadosamente pensados, sem pressa. Aqui, a criança é reconhecida em sua integralidade: um ser potente, curioso, ativo e portador de saberes, que constrói conhecimentos a partir de suas experiências e de suas relações com o mundo. Em constante diálogo com a natureza, encontra nos espaços externos e no contato com os elementos naturais oportunidades para explorar, investigar, sentir e descobrir, transformando o cotidiano em experiências significativas, sensíveis e cheias de encantamento.</p>
+          </div>
+          <aside class="home-quote escola-quote">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p>Mais do que uma escola, o Vilarejo é uma comunidade de acolhimento. Um espaço onde o afeto guia as relações, o ritmo de cada criança é respeitado e as memórias mais bonitas da infância ganham vida.</p>
+            <i class="quote-bar" aria-hidden="true"></i>
+            ${aboutBotanical()}
+          </aside>
+        </div>
+      </section>
+
+      <section class="escola-pillars-wrap">
+        <svg class="wave-escola-pillars-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 36 C320 6 680 10 1040 34 C1220 46 1350 38 1440 24 L1440 60 L0 60 Z" fill="#fbf8f2"/>
+        </svg>
+        <div class="home-values-band">
+          <div class="home-values">
+            <div><i class="blob-1">${valueIcon("leaf")}</i><strong>Natureza</strong><span>Aprender em contato<br>com o mundo real</span></div>
+            <div><i class="blob-2 peach">${valueIcon("heart")}</i><strong>Afeto</strong><span>Relações que<br>acolhem e fortalecem</span></div>
+            <div><i class="blob-3 sky">${valueIcon("people")}</i><strong>Parceria</strong><span>Família e escola<br>lado a lado</span></div>
+            <div><i class="blob-4 honey">${valueIcon("person")}</i><strong>Indivíduo</strong><span>Crianças únicas,<br>com múltiplas potências</span></div>
+          </div>
+          <svg class="wave-values-bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 12 C110 4 210 18 290 42 L0 60 Z" fill="#c3d6df" opacity="0.52"/>
+            <path d="M0 24 C320 50 680 48 1040 22 C1210 10 1345 14 1440 26 L1440 60 L0 60 Z" fill="#ffffff"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="escola-values-section">
+        <div class="home-container">
+          <div class="escola-values-header">
+            <h2>Nossos valores</h2>
+            <p>No <strong>Vilarejo do Ipê</strong>, cada escolha é guiada por valores que sustentam nossa forma de ver e viver a infância.</p>
+          </div>
+          <div class="escola-values-grid">
+            <div class="value-pill pill-olive">
+              <i>${valueIcon("sprout")}</i>
+              <span>Respeito<br>à infância</span>
+            </div>
+            <div class="value-pill pill-peach">
+              <i>${valueIcon("listenLeaf")}</i>
+              <span>Escuta<br>sensível</span>
+            </div>
+            <div class="value-pill pill-peach-soft">
+              <i>${valueIcon("heart")}</i>
+              <span>Vínculos<br>verdadeiros</span>
+            </div>
+            <div class="value-pill pill-honey">
+              <i>${valueIcon("sun")}</i>
+              <span>Curiosidade e<br>alegria de aprender</span>
+            </div>
+            <div class="value-pill pill-sky">
+              <i>${valueIcon("people")}</i>
+              <span>Comunidade e<br>pertencimento</span>
+            </div>
+            <div class="value-pill pill-olive-soft">
+              <i>${valueIcon("tree")}</i>
+              <span>Cuidado com<br>a natureza</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="escola-gallery-section" aria-label="Galeria de espaços da escola">
+        <div class="home-container">
+          <div class="escola-gallery-grid">
+            <figure class="escola-photo-card">
+              <div class="escola-photo-frame space-photo room" role="img" aria-label="Espaço reservado para foto de ambientes internos">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <figcaption class="escola-photo-pill pill-honey">Ambientes que inspiram<br>descobertas todos os dias.</figcaption>
+            </figure>
+            <figure class="escola-photo-card">
+              <div class="escola-photo-frame space-photo yard" role="img" aria-label="Espaço reservado para foto da área externa e natureza">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <figcaption class="escola-photo-pill pill-olive">Contato com a natureza<br>em todas as estações.</figcaption>
+            </figure>
+            <figure class="escola-photo-card">
+              <div class="escola-photo-frame space-photo atelier" role="img" aria-label="Espaço reservado para foto do ateliê criativo">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <figcaption class="escola-photo-pill pill-peach">Espaços que valorizam<br>a criatividade e a expressão.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      ${escolaVisitBanner()}
+    </main>`;
+
+  /* Páginas liberadas no ar — adicione os IDs ("proposta", "espacos") conforme ficarem prontas. */
+  const livePages = new Set(["inicio", "escola"]);
   const pageLabels = Object.fromEntries(nav.map(([id, label]) => [id, label]));
 
   const underConstruction = () => `
@@ -544,9 +716,11 @@
 
   const content = page === "inicio"
     ? homeMain()
-    : livePages.has(page)
-      ? main
-      : underConstruction();
+    : (page === "escola" || page === "sobre")
+      ? escolaMain()
+      : livePages.has(page)
+        ? main
+        : underConstruction();
 
   document.querySelector("#site").innerHTML = header() + content;
 
