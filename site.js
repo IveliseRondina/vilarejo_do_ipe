@@ -519,7 +519,36 @@
       ${footer()}
     </main>`;
 
-  document.querySelector("#site").innerHTML = header() + (page === "inicio" ? homeMain() : main);
+  /* Páginas liberadas no ar — adicione os IDs ("sobre", "escola", "proposta", "espacos") conforme ficarem prontas. */
+  const livePages = new Set(["inicio"]);
+  const pageLabels = Object.fromEntries(nav.map(([id, label]) => [id, label]));
+
+  const underConstruction = () => `
+    <main class="construction-page">
+      ${svgDefs()}
+      <section class="construction-hero">
+        <div class="construction-card">
+          <span class="construction-badge">Em construção</span>
+          <h1>${pageLabels[page] || "Em breve"}</h1>
+          <p>Estamos preparando esta página com muito carinho para compartilhar cada detalhe do Vilarejo do Ipê com você.</p>
+          <p class="construction-sub">Enquanto isso, volte ao início ou agende uma visita para nos conhecer de perto!</p>
+          <div class="construction-actions">
+            ${cta()}
+            <a class="outline-link" href="index.html"><span>Voltar para o Início</span>${uiIcon("chevron")}</a>
+          </div>
+          ${aboutBotanical()}
+        </div>
+      </section>
+      ${siteFooter()}
+    </main>`;
+
+  const content = page === "inicio"
+    ? homeMain()
+    : livePages.has(page)
+      ? main
+      : underConstruction();
+
+  document.querySelector("#site").innerHTML = header() + content;
 
   document.querySelector(".menu-toggle").addEventListener("click", (e) => {
     const h = document.querySelector(".header");

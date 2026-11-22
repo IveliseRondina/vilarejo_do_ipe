@@ -1365,6 +1365,117 @@ nav a.active::after {
 }
 
 /* =========================================================
+   PÁGINAS EM CONSTRUÇÃO (abas ainda em desenvolvimento)
+   ========================================================= */
+.construction-page {
+  min-height: calc(100vh - 82px);
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  overflow-x: clip;
+}
+
+.construction-hero {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: clamp(54px, 8vw, 96px) clamp(20px, 5vw, 48px);
+  position: relative;
+  background:
+    radial-gradient(circle at 8% 22%, rgba(195, 214, 223, 0.45) 0 18%, transparent 18.5%),
+    radial-gradient(circle at 92% 78%, rgba(239, 181, 161, 0.34) 0 20%, transparent 20.5%),
+    radial-gradient(circle at 84% 18%, rgba(247, 206, 135, 0.28) 0 13%, transparent 13.5%),
+    var(--cream);
+}
+
+.construction-card {
+  position: relative;
+  max-width: 640px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 36px 28px 38px 30px / 28px 36px 28px 34px;
+  padding: clamp(38px, 5vw, 56px) clamp(26px, 5vw, 54px);
+  text-align: center;
+  box-shadow: 0 18px 44px rgba(145, 122, 87, 0.09);
+  overflow: visible;
+}
+
+.construction-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(247, 206, 135, 0.42);
+  color: var(--earth-deep);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.construction-card h1 {
+  margin: 0 0 14px;
+  color: var(--olive);
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -0.9px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.construction-card p {
+  margin: 0 auto 10px;
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.construction-card .construction-sub {
+  font-family: 'Playfair Display', serif;
+  font-size: 16.5px;
+  color: var(--earth-deep);
+  margin-bottom: 28px;
+}
+
+.construction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.construction-actions .outline-link {
+  min-height: 44px;
+  padding: 0 20px;
+}
+
+.construction-card .flowers-about {
+  right: -28px;
+  bottom: -26px;
+  width: 150px;
+}
+
+@media (max-width: 560px) {
+  .construction-actions {
+    flex-direction: column;
+  }
+
+  .construction-actions .button,
+  .construction-actions .outline-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .construction-card .flowers-about {
+    width: 112px;
+    right: -10px;
+    bottom: -22px;
+  }
+}
+
+/* =========================================================
    RESPONSIVE — TABLET (<= 960px)
    ========================================================= */
 @media (max-width: 960px) {
