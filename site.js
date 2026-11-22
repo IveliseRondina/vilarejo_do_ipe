@@ -127,36 +127,36 @@
     <svg class="svg-defs" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="ipePetalA" cx="50%" cy="85%" r="85%">
-          <stop offset="0%" stop-color="#e58600"/>
-          <stop offset="38%" stop-color="#ffba08"/>
-          <stop offset="82%" stop-color="#ffd52e"/>
-          <stop offset="100%" stop-color="#ffe76b"/>
+          <stop offset="0%" stop-color="#c98b40"/>
+          <stop offset="38%" stop-color="#efb961"/>
+          <stop offset="80%" stop-color="#f7ce87"/>
+          <stop offset="100%" stop-color="#fbe1ae"/>
         </radialGradient>
         <radialGradient id="ipePetalB" cx="20%" cy="55%" r="85%">
-          <stop offset="0%" stop-color="#dc7b00"/>
-          <stop offset="42%" stop-color="#ffb000"/>
-          <stop offset="86%" stop-color="#ffcf24"/>
-          <stop offset="100%" stop-color="#ffe15c"/>
+          <stop offset="0%" stop-color="#bd7f38"/>
+          <stop offset="44%" stop-color="#ebb459"/>
+          <stop offset="85%" stop-color="#f5c97d"/>
+          <stop offset="100%" stop-color="#fae0a9"/>
         </radialGradient>
         <radialGradient id="ipePetalC" cx="75%" cy="70%" r="85%">
-          <stop offset="0%" stop-color="#df8200"/>
-          <stop offset="45%" stop-color="#ffbe12"/>
-          <stop offset="100%" stop-color="#ffe466"/>
+          <stop offset="0%" stop-color="#c4853c"/>
+          <stop offset="45%" stop-color="#f0bd68"/>
+          <stop offset="100%" stop-color="#fae2b0"/>
         </radialGradient>
         <radialGradient id="ipeCore" cx="45%" cy="40%" r="60%">
-          <stop offset="0%" stop-color="#ffdd57"/>
-          <stop offset="55%" stop-color="#e27a00"/>
-          <stop offset="100%" stop-color="#a84c00"/>
+          <stop offset="0%" stop-color="#f9dc9e"/>
+          <stop offset="55%" stop-color="#bd8146"/>
+          <stop offset="100%" stop-color="#917a57"/>
         </radialGradient>
         <linearGradient id="leafDark" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#3f7044"/>
-          <stop offset="55%" stop-color="#2b5a34"/>
-          <stop offset="100%" stop-color="#1b4325"/>
+          <stop offset="0%" stop-color="#979772"/>
+          <stop offset="55%" stop-color="#878660"/>
+          <stop offset="100%" stop-color="#666647"/>
         </linearGradient>
         <linearGradient id="leafSoft" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#2f6339"/>
-          <stop offset="65%" stop-color="#4e854d"/>
-          <stop offset="100%" stop-color="#699f5c"/>
+          <stop offset="0%" stop-color="#767653"/>
+          <stop offset="65%" stop-color="#94946e"/>
+          <stop offset="100%" stop-color="#adb089"/>
         </linearGradient>
         <symbol id="ipe-blossom" viewBox="-34 -34 68 68">
           <g>
@@ -165,17 +165,17 @@
             <path d="M2 2 C12 6 20 18 14 26 C10 30 3 30 -1 25 C-6 19 -1 9 0 3 Z" fill="url(#ipePetalC)"/>
             <path d="M-2 2 C-7 12 -18 21 -26 16 C-31 12 -31 4 -26 -1 C-20 -6 -9 -1 -3 0 Z" fill="url(#ipePetalB)"/>
             <path d="M-3 -1 C-13 -4 -24 -14 -19 -23 C-16 -28 -9 -28 -5 -22 C0 -16 -1 -6 -1 -2 Z" fill="url(#ipePetalA)"/>
-            <path d="M0 -4 C-3 -11 -2 -18 1 -23 M3 -1 C10 -4 17 -3 22 0 M1 3 C5 10 8 16 7 21 M-3 2 C-10 6 -16 9 -21 8 M-3 -2 C-10 -8 -14 -14 -14 -19" stroke="#d97706" stroke-width="1" stroke-linecap="round" opacity="0.45" fill="none"/>
+            <path d="M0 -4 C-3 -11 -2 -18 1 -23 M3 -1 C10 -4 17 -3 22 0 M1 3 C5 10 8 16 7 21 M-3 2 C-10 6 -16 9 -21 8 M-3 -2 C-10 -8 -14 -14 -14 -19" stroke="#917a57" stroke-width="1" stroke-linecap="round" opacity="0.38" fill="none"/>
             <circle cx="0" cy="0" r="6.2" fill="url(#ipeCore)"/>
-            <circle cx="-1.6" cy="-1.4" r="2.1" fill="#fff3b0" opacity="0.72"/>
-            <circle cx="2.2" cy="1.4" r="1.3" fill="#9a3412" opacity="0.65"/>
-            <circle cx="-1.8" cy="2.2" r="1.2" fill="#9a3412" opacity="0.58"/>
-            <circle cx="2" cy="-2" r="1.1" fill="#9a3412" opacity="0.55"/>
+            <circle cx="-1.6" cy="-1.4" r="2.1" fill="#fff4d2" opacity="0.78"/>
+            <circle cx="2.2" cy="1.4" r="1.3" fill="#785e3e" opacity="0.6"/>
+            <circle cx="-1.8" cy="2.2" r="1.2" fill="#785e3e" opacity="0.55"/>
+            <circle cx="2" cy="-2" r="1.1" fill="#785e3e" opacity="0.52"/>
           </g>
         </symbol>
         <symbol id="ipe-bud" viewBox="-16 -18 32 36">
           <path d="M0 10 C-7 3 -9 -8 -2 -14 C2 -17 6 -14 8 -9 C10 -2 5 6 0 10 Z" fill="url(#ipePetalA)"/>
-          <path d="M0 10 C-4 5 -5 -1 -1 -5 C2 -7 5 -4 5 1 C5 5 3 8 0 10 Z" fill="#467a44"/>
+          <path d="M0 10 C-4 5 -5 -1 -1 -5 C2 -7 5 -4 5 1 C5 5 3 8 0 10 Z" fill="#7c7c58"/>
         </symbol>
       </defs>
     </svg>`;
@@ -183,7 +183,7 @@
   /* Ramo esquerdo (Hero → Valores) */
   const leftHeroBotanical = () => `
     <svg class="botanical botanical-left-hero" viewBox="0 0 210 380" aria-hidden="true">
-      <g fill="none" stroke="#365e38" stroke-linecap="round">
+      <g fill="none" stroke="#6f7050" stroke-linecap="round">
         <path d="M-8 18 C22 52 38 118 20 198 C10 245 -4 282 -10 335" stroke-width="3.6"/>
         <path d="M-4 328 C14 275 45 232 95 198" stroke-width="3.2"/>
         <path d="M18 265 C46 250 74 242 112 246" stroke-width="2.4"/>
@@ -210,7 +210,7 @@
   /* Buquê delicado no canto inferior direito do card de citação ("Sobre nós") */
   const aboutBotanical = () => `
     <svg class="botanical flowers-about" viewBox="0 0 210 175" aria-hidden="true">
-      <g fill="none" stroke="#3c6d40" stroke-linecap="round">
+      <g fill="none" stroke="#757554" stroke-linecap="round">
         <path d="M138 168 C134 128 136 92 146 58" stroke-width="2.6"/>
         <path d="M138 168 C110 144 82 126 48 110" stroke-width="2.3"/>
         <path d="M138 168 C158 140 174 114 186 84" stroke-width="2.2"/>
@@ -231,10 +231,10 @@
       </g>
     </svg>`;
 
-  /* Folhagens verdes à esquerda na seção "Venha nos conhecer!" */
+  /* Folhagens oliva à esquerda na seção "Venha nos conhecer!" */
   const visitLeftFoliage = () => `
     <svg class="botanical foliage-visit-left" viewBox="0 0 210 320" aria-hidden="true">
-      <g opacity="0.22" fill="none" stroke="#d8f0dd" stroke-width="1.4" stroke-linecap="round">
+      <g opacity="0.26" fill="none" stroke="#f5f1e6" stroke-width="1.4" stroke-linecap="round">
         <path d="M-12 220 C26 196 68 206 94 242 C60 264 18 258 -12 220 Z"/>
         <path d="M-8 222 C28 226 62 232 90 241"/>
         <path d="M-10 278 C24 252 64 260 88 294 C52 314 14 308 -10 278 Z"/>
@@ -242,19 +242,19 @@
       </g>
       <g>
         <path d="M-8 148 C6 102 42 64 88 54 C84 102 48 144 -8 148 Z" fill="url(#leafDark)"/>
-        <path d="M-6 146 C26 112 56 82 86 56" fill="none" stroke="#d8efe0" stroke-width="1.5" opacity="0.7" stroke-linecap="round"/>
-        <path d="M-12 132 C-16 86 -2 40 24 14 C36 52 24 100 -12 132 Z" fill="#235430"/>
-        <path d="M-10 126 C-2 84 10 46 23 18" fill="none" stroke="#d8efe0" stroke-width="1.3" opacity="0.6" stroke-linecap="round"/>
+        <path d="M-6 146 C26 112 56 82 86 56" fill="none" stroke="#f5f1e6" stroke-width="1.5" opacity="0.72" stroke-linecap="round"/>
+        <path d="M-12 132 C-16 86 -2 40 24 14 C36 52 24 100 -12 132 Z" fill="#6f704e"/>
+        <path d="M-10 126 C-2 84 10 46 23 18" fill="none" stroke="#f5f1e6" stroke-width="1.3" opacity="0.62" stroke-linecap="round"/>
         <path d="M-6 160 C34 134 94 128 142 150 C104 186 44 192 -6 160 Z" fill="url(#leafSoft)"/>
-        <path d="M-4 160 C44 152 94 148 138 150" fill="none" stroke="#e4f5ea" stroke-width="1.5" opacity="0.75" stroke-linecap="round"/>
-        <path d="M26 156 C38 146 52 140 66 138 M56 153 C68 146 82 142 96 142 M46 159 C60 166 76 170 92 170" fill="none" stroke="#e4f5ea" stroke-width="1" opacity="0.45" stroke-linecap="round"/>
+        <path d="M-4 160 C44 152 94 148 138 150" fill="none" stroke="#f8f5ec" stroke-width="1.5" opacity="0.78" stroke-linecap="round"/>
+        <path d="M26 156 C38 146 52 140 66 138 M56 153 C68 146 82 142 96 142 M46 159 C60 166 76 170 92 170" fill="none" stroke="#f8f5ec" stroke-width="1" opacity="0.48" stroke-linecap="round"/>
       </g>
     </svg>`;
 
   /* Buquê grande de ipês no canto inferior direito de "Venha nos conhecer!" */
   const visitBotanical = () => `
     <svg class="botanical flowers-visit" viewBox="0 0 240 260" aria-hidden="true">
-      <g fill="none" stroke="#2f6338" stroke-linecap="round">
+      <g fill="none" stroke="#6f704f" stroke-linecap="round">
         <path d="M124 260 C122 195 130 144 160 88" stroke-width="4.2"/>
         <path d="M124 260 C118 200 100 150 68 114" stroke-width="3.6"/>
         <path d="M124 260 C104 214 82 184 52 164" stroke-width="3"/>
@@ -331,19 +331,21 @@
 
   const homeValues = () => `
     <section class="home-values-wrap">
-      <svg class="wave-values-top" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M1110 74 C1225 46 1340 16 1440 0 L1440 96 L1040 96 Z" fill="#f9ad00"/>
-        <path d="M0 34 C240 62 490 66 760 56 C1030 46 1255 18 1440 42 L1440 96 L0 96 Z" fill="#f7f4ec"/>
+      <svg class="wave-values-top" viewBox="0 0 1440 104" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M510 88 C585 32 685 16 790 66 L790 104 L480 104 Z" fill="#c3d6df" opacity="0.88"/>
+        <path d="M1080 82 C1210 52 1330 22 1440 2 L1440 104 L1030 104 Z" fill="#efb5a1"/>
+        <path d="M0 40 C240 68 490 72 760 62 C1030 52 1255 24 1440 48 L1440 104 L0 104 Z" fill="#fbf8f2"/>
       </svg>
       <div class="home-values-band">
         <div class="home-values">
           <div><i class="blob-1">${valueIcon("leaf")}</i><strong>Natureza</strong><span>Aprender em contato<br>com o mundo real</span></div>
-          <div><i class="blob-2 orange">${valueIcon("heart")}</i><strong>Afeto</strong><span>Relações que<br>acolhem e fortalecem</span></div>
-          <div><i class="blob-3">${valueIcon("people")}</i><strong>Parceria</strong><span>Família e escola<br>lado a lado</span></div>
-          <div><i class="blob-4">${valueIcon("person")}</i><strong>Indivíduo</strong><span>Crianças únicas,<br>com múltiplas potências</span></div>
+          <div><i class="blob-2 peach">${valueIcon("heart")}</i><strong>Afeto</strong><span>Relações que<br>acolhem e fortalecem</span></div>
+          <div><i class="blob-3 sky">${valueIcon("people")}</i><strong>Parceria</strong><span>Família e escola<br>lado a lado</span></div>
+          <div><i class="blob-4 honey">${valueIcon("person")}</i><strong>Indivíduo</strong><span>Crianças únicas,<br>com múltiplas potências</span></div>
         </div>
-        <svg class="wave-values-bottom" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 16 C320 44 680 42 1040 18 C1210 7 1345 10 1440 22 L1440 52 L0 52 Z" fill="#ffffff"/>
+        <svg class="wave-values-bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 12 C110 4 210 18 290 42 L0 60 Z" fill="#c3d6df" opacity="0.58"/>
+          <path d="M0 24 C320 50 680 48 1040 22 C1210 10 1345 14 1440 26 L1440 60 L0 60 Z" fill="#ffffff"/>
         </svg>
       </div>
     </section>`;
@@ -354,20 +356,29 @@
         <h2>Nossos Espaços</h2>
         <p class="home-spaces-sub">Ambientes que acolhem, inspiram e educam.</p>
         <div class="home-space-grid">
-          <article>
+          <article class="space-card space-honey">
             <div class="space-photo room" role="img" aria-label="Placeholder para foto das salas de referência"></div>
-            <h3>Salas de Referência</h3>
-            <p>Espaços pensados no ritmo<br>da infância.</p>
+            <div class="space-card-body">
+              <span class="space-accent" aria-hidden="true"></span>
+              <h3>Salas de Referência</h3>
+              <p>Espaços pensados no ritmo<br>da infância.</p>
+            </div>
           </article>
-          <article>
+          <article class="space-card space-sky">
             <div class="space-photo atelier" role="img" aria-label="Placeholder para foto do ateliê"></div>
-            <h3>Ateliê</h3>
-            <p>Criação, expressão e múltiplas<br>linguagens.</p>
+            <div class="space-card-body">
+              <span class="space-accent" aria-hidden="true"></span>
+              <h3>Ateliê</h3>
+              <p>Criação, expressão e múltiplas<br>linguagens.</p>
+            </div>
           </article>
-          <article>
+          <article class="space-card space-olive">
             <div class="space-photo yard" role="img" aria-label="Placeholder para foto do quintal externo"></div>
-            <h3>Quintal Externo</h3>
-            <p>Contato com a natureza<br>todos os dias.</p>
+            <div class="space-card-body">
+              <span class="space-accent" aria-hidden="true"></span>
+              <h3>Quintal Externo</h3>
+              <p>Contato com a natureza<br>todos os dias.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -375,8 +386,9 @@
 
   const homeFooter = () => `
     <section class="home-visit">
-      <svg class="home-wave home-wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 54 C240 14 480 2 760 22 C1040 42 1260 12 1440 26 L1440 0 L0 0 Z" fill="#f7f4ec"/>
+      <svg class="home-wave home-wave-top" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M760 32 C1030 56 1255 18 1440 32 L1440 78 C1255 46 1045 72 760 32 Z" fill="#efb5a1" opacity="0.9"/>
+        <path d="M0 58 C260 14 520 6 820 34 C1070 56 1265 18 1440 32 L1440 0 L0 0 Z" fill="#fbf8f2"/>
       </svg>
       ${visitLeftFoliage()}
       <div class="home-visit-inner">
@@ -393,9 +405,10 @@
           ${handUnderline("script-underline-sm")}
         </div>
       </div>
-      <svg class="home-wave home-wave-bottom" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 44 C260 72 520 76 800 54 C1090 32 1280 8 1440 0 L1440 130 L0 130 Z" fill="#ee9200"/>
-        <path d="M0 98 C160 56 320 62 500 94 C710 130 980 120 1200 100 C1310 90 1390 80 1440 72 L1440 130 L0 130 Z" fill="#ffffff"/>
+      <svg class="home-wave home-wave-bottom" viewBox="0 0 1440 136" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 46 C260 76 540 80 840 56 C1095 36 1285 16 1440 4 L1440 136 L0 136 Z" fill="#f7ce87"/>
+        <path d="M980 96 C1130 62 1295 32 1440 18 L1440 136 L920 136 Z" fill="#c3d6df"/>
+        <path d="M0 102 C160 60 320 66 500 98 C710 134 980 124 1200 104 C1310 94 1390 84 1440 76 L1440 136 L0 136 Z" fill="#ffffff"/>
       </svg>
       ${visitBotanical()}
     </section>
@@ -412,7 +425,7 @@
             ${cta()}
           </div>
           <div class="home-hero-image">
-            <div class="hero-yellow-blob" aria-hidden="true"></div>
+            <div class="hero-peach-accent" aria-hidden="true"></div>
             <div class="hero-backdrop" aria-hidden="true"></div>
             <img class="hero-subject" src="images/Menina com Flores de Ipê Amarelo.png" alt="Menina sorrindo segurando flores de ipê amarelo" />
             <div class="hero-left-fade" aria-hidden="true"></div>
@@ -447,34 +460,34 @@
 
   const principles = page === "proposta"
     ? `<section class="principles">${[
-        ["◈", "Protagonismo", "A criança no centro do processo."],
-        ["☼", "Múltiplas linguagens", "Explorar, expressar e inventar o mundo."],
-        ["♧", "Participação", "Aprender com e nos encontros."],
-        ["⌁", "Natureza", "O ambiente como educador."],
-        ["◷", "Tempo", "Respeito ao ritmo da infância."]
-      ].map((x) => `<div><i>${x[0]}</i><strong>${x[1]}</strong><span>${x[2]}</span></div>`).join("")}</section>`
+      ["◈", "Protagonismo", "A criança no centro do processo."],
+      ["☼", "Múltiplas linguagens", "Explorar, expressar e inventar o mundo."],
+      ["♧", "Participação", "Aprender com e nos encontros."],
+      ["⌁", "Natureza", "O ambiente como educador."],
+      ["◷", "Tempo", "Respeito ao ritmo da infância."]
+    ].map((x) => `<div><i>${x[0]}</i><strong>${x[1]}</strong><span>${x[2]}</span></div>`).join("")}</section>`
     : "";
 
   const special = page === "espacos"
     ? cards([
-        ["Salas de Referência", "Ambientes acolhedores, organizados no ritmo da infância.", "room"],
-        ["Ateliê", "Um laboratório vivo de criação e expressão.", "atelier"],
-        ["Quintal Externo", "Interação com a natureza, movimento livre e exploração.", "yard"],
-        ["Espaços de Brincar e Explorar", "Cantinhos pensados para a imaginação.", "play"],
-        ["Áreas de Convivência", "Lugares que favorecem encontros afetuosos.", "path"]
-      ])
+      ["Salas de Referência", "Ambientes acolhedores, organizados no ritmo da infância.", "room"],
+      ["Ateliê", "Um laboratório vivo de criação e expressão.", "atelier"],
+      ["Quintal Externo", "Interação com a natureza, movimento livre e exploração.", "yard"],
+      ["Espaços de Brincar e Explorar", "Cantinhos pensados para a imaginação.", "play"],
+      ["Áreas de Convivência", "Lugares que favorecem encontros afetuosos.", "path"]
+    ])
     : page === "proposta"
       ? cards([
-          ["Exploração e criação", "Arte, ateliê e diferentes materiais para expressar ideias.", "atelier"],
-          ["Contato com a natureza", "Vivências ao ar livre que estimulam a investigação.", "yard"],
-          ["Brincar com intenção", "O jogo livre como fonte de descobertas.", "play"],
-          ["Escuta sensível", "Educadores que acolhem e ampliam hipóteses infantis.", "room"]
-        ])
+        ["Exploração e criação", "Arte, ateliê e diferentes materiais para expressar ideias.", "atelier"],
+        ["Contato com a natureza", "Vivências ao ar livre que estimulam a investigação.", "yard"],
+        ["Brincar com intenção", "O jogo livre como fonte de descobertas.", "play"],
+        ["Escuta sensível", "Educadores que acolhem e ampliam hipóteses infantis.", "room"]
+      ])
       : cards([
-          ["Salas de Referência", "Espaços pensados no ritmo da infância.", "room"],
-          ["Ateliê", "Criação, expressão e múltiplas linguagens.", "atelier"],
-          ["Quintal Externo", "Contato com a natureza todos os dias.", "yard"]
-        ]);
+        ["Salas de Referência", "Espaços pensados no ritmo da infância.", "room"],
+        ["Ateliê", "Criação, expressão e múltiplas linguagens.", "atelier"],
+        ["Quintal Externo", "Contato com a natureza todos os dias.", "yard"]
+      ]);
 
   const main = `
     <main>
