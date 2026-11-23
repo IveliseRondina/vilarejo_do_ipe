@@ -122,6 +122,18 @@
     clock: `<svg viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="24" cy="24" r="14"/>
       <path d="M24 15.5V24l5.8 3.6"/>
+    </svg>`,
+    house: `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M9 22.5L24 10l15 12.5"/>
+      <path d="M13.5 19.5V37h21V19.5"/>
+      <path d="M20.5 37v-8.5h7V37"/>
+    </svg>`,
+    palette: `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 9.5C15.5 9.5 9 15.8 9 23.6c0 7.6 6.1 13.9 14.5 13.9 2.4 0 4-1.3 4-3.2 0-1.1-.5-1.9-.9-2.5-.5-.8-.2-2 .9-2.2h3.4c4.7 0 8.1-3.3 8.1-7.8C39 14.8 32.3 9.5 24 9.5Z"/>
+      <circle cx="17.5" cy="21" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="23.5" cy="16.5" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="30" cy="19.5" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="18.5" cy="28" r="1.8" fill="currentColor" stroke="none"/>
     </svg>`
   })[name] || "";
 
@@ -310,7 +322,7 @@
     return `<a class="button" href="${formUrl}" target="_blank" rel="noopener noreferrer">${uiIcon("calendar")}<span>${label}</span>${uiIcon("chevron")}</a>`;
   };
 
-  const usesVerticalHeader = page === "inicio" || page === "escola" || page === "sobre" || page === "proposta";
+  const usesVerticalHeader = page === "inicio" || page === "escola" || page === "sobre" || page === "proposta" || page === "espacos";
 
   const header = () => `
     <header class="header${usesVerticalHeader ? " header-home" : ""}">
@@ -588,7 +600,7 @@
           ${cta()}
         </div>
         <div class="escola-hero-image">
-          <img class="escola-hero-subject" src="images/Casa Aconchegante entre Flores Douradas.png" alt="Fachada acolhedora do Vilarejo do Ipê cercada por flores de ipê amarelo e árvores" />
+          <img class="escola-hero-subject" src="images/Casa de Pedra sob Flores Douradas.png" alt="Fachada acolhedora de pedra e jardim do Vilarejo do Ipê sob flores douradas" />
           <div class="escola-hero-left-fade" aria-hidden="true"></div>
           <div class="escola-hero-note">
             <p>Natureza<br>também<br>educa ${handHeart("hero-heart")}</p>
@@ -864,8 +876,148 @@
       ${propostaVisitBanner()}
     </main>`;
 
-  /* Páginas liberadas no ar — adicione "espacos" quando ficar pronta. */
-  const livePages = new Set(["inicio", "escola", "proposta"]);
+  const espacosVisitBanner = () => `
+    <section class="home-visit escola-visit">
+      <svg class="home-wave home-wave-top" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M760 32 C1030 56 1255 18 1440 32 L1440 78 C1255 46 1045 72 760 32 Z" fill="#efb5a1" opacity="0.9"/>
+        <path d="M0 58 C260 14 520 6 820 34 C1070 56 1265 18 1440 32 L1440 0 L0 0 Z" fill="#ffffff"/>
+      </svg>
+      ${visitLeftFoliage()}
+      <div class="home-visit-inner">
+        <div class="home-visit-copy">
+          <h2>Venha conhecer de perto nossos espaços!</h2>
+          <p>Agende uma visita e descubra um ambiente preparado com carinho para o presente e o futuro do seu filho(a).</p>
+          ${visitFlourishSvg()}
+        </div>
+        <div class="home-visit-cta">
+          ${cta()}
+        </div>
+        <div class="home-script">
+          <p>Infâncias<br>que florescem ${handHeart("script-heart-sm")}</p>
+          ${handUnderline("script-underline-sm")}
+        </div>
+      </div>
+      <svg class="home-wave home-wave-bottom" viewBox="0 0 1440 136" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 46 C260 76 540 80 840 56 C1095 36 1285 16 1440 4 L1440 136 L0 136 Z" fill="#f7ce87"/>
+        <path d="M980 96 C1130 62 1295 32 1440 18 L1440 136 L920 136 Z" fill="#c3d6df"/>
+        <path d="M0 102 C160 60 320 66 500 98 C710 134 980 124 1200 104 C1310 94 1390 84 1440 76 L1440 136 L0 136 Z" fill="#ffffff"/>
+      </svg>
+      ${visitBotanical()}
+    </section>
+    ${siteFooter()}`;
+
+  const espacosMain = () => `
+    <main class="home espacos-page">
+      ${svgDefs()}
+      <section class="escola-hero espacos-hero">
+        <div class="escola-hero-copy">
+          <span class="eyebrow">Nossos Espaços</span>
+          <h1>Ambientes<br><em>que acolhem<br>e educam</em></h1>
+          <p>Cada espaço do Vilarejo do Ipê é pensado com intenção, beleza e significado. Aqui, o ambiente é um parceiro na aprendizagem, convida à exploração e respeita o tempo de cada infância.</p>
+          <i class="escola-accent-bar" aria-hidden="true"></i>
+          ${cta()}
+        </div>
+        <div class="escola-hero-image">
+          <img class="escola-hero-subject" src="images/Brincadeiras no jardim ensolarado.png" alt="Crianças brincando e explorando flores no jardim ensolarado do Vilarejo do Ipê" />
+          <div class="escola-hero-left-fade" aria-hidden="true"></div>
+          <div class="escola-hero-note">
+            <p>Natureza<br>também<br>educa ${handHeart("hero-heart")}</p>
+            ${handUnderline("hero-underline")}
+          </div>
+        </div>
+        <svg class="wave-escola-hero-bottom" viewBox="0 0 1440 108" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M510 92 C600 32 710 20 825 68 L825 108 L480 108 Z" fill="#c3d6df" opacity="0.82"/>
+          <path d="M1070 84 C1205 54 1330 24 1440 4 L1440 108 L1020 108 Z" fill="#efb5a1" opacity="0.88"/>
+          <path d="M0 44 C260 72 540 76 820 66 C1085 56 1280 28 1440 54 L1440 108 L0 108 Z" fill="#ffffff"/>
+        </svg>
+      </section>
+
+      <section class="espacos-showcase">
+        <div class="home-container">
+          <div class="espacos-intro-row">
+            <div class="espacos-intro-copy">
+              <h2>Conheça nossos espaços</h2>
+              <p>Ambientes vivos, que inspiram, conectam e ampliam as possibilidades de aprender.</p>
+            </div>
+            <aside class="home-quote espacos-mini-quote">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p>Espaços que acolhem infâncias e semeiam futuros.</p>
+              <i class="quote-bar" aria-hidden="true"></i>
+              ${aboutBotanical()}
+            </aside>
+          </div>
+
+          <div class="espacos-grid">
+            <article class="espaco-item">
+              <div class="espaco-media space-photo room" role="img" aria-label="Espaço reservado para foto das Salas de Referência">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <div class="espaco-head">
+                <i class="espaco-badge badge-honey">${valueIcon("house")}</i>
+                <h3>Salas de Referência</h3>
+              </div>
+              <p>Ambientes acolhedores, organizados no ritmo da infância, que estimulam a autonomia, promovem escolhas e fortalecem o sentimento de pertencimento.</p>
+            </article>
+
+            <article class="espaco-item">
+              <div class="espaco-media space-photo atelier" role="img" aria-label="Espaço reservado para foto do Ateliê">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <div class="espaco-head">
+                <i class="espaco-badge badge-peach">${valueIcon("palette")}</i>
+                <h3>Ateliê</h3>
+              </div>
+              <p>Um laboratório vivo de criação e expressão, onde diferentes linguagens, materiais naturais e pesquisas estéticas se encontram.</p>
+            </article>
+
+            <article class="espaco-item">
+              <div class="espaco-media space-photo yard" role="img" aria-label="Espaço reservado para foto do Quintal Externo">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <div class="espaco-head">
+                <i class="espaco-badge badge-olive">${valueIcon("listenLeaf")}</i>
+                <h3>Quintal Externo</h3>
+              </div>
+              <p>Integração com a natureza, movimento livre e exploração da terra, da água e dos ciclos naturais. Um cenário constante para investigações.</p>
+            </article>
+
+            <article class="espaco-item">
+              <div class="espaco-media space-photo play" role="img" aria-label="Espaço reservado para foto dos Espaços de Brincar e Explorar">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <div class="espaco-head">
+                <i class="espaco-badge badge-sky">${valueIcon("sprout")}</i>
+                <h3>Espaços de Brincar e Explorar</h3>
+              </div>
+              <p>Cantinhos pensados para a imaginação, a experimentação e as múltiplas formas de aprender.</p>
+            </article>
+
+            <article class="espaco-item">
+              <div class="espaco-media space-photo path" role="img" aria-label="Espaço reservado para foto das Áreas de Convivência">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <div class="espaco-head">
+                <i class="espaco-badge badge-olive-soft">${valueIcon("people")}</i>
+                <h3>Áreas de Convivência</h3>
+              </div>
+              <p>Lugares que favorecem encontros afetuosos entre diferentes idades e o aprendizado social, cognitivo e emocional.</p>
+            </article>
+
+            <aside class="espaco-poetic-card">
+              <span class="poetic-leaf" aria-hidden="true">${valueIcon("listenLeaf")}</span>
+              <p>Aqui, cada<br>cantinho tem<br>uma história<br>a contar. ${handHeart("poetic-heart")}</p>
+              ${handUnderline("poetic-underline")}
+              ${visitBotanical()}
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      ${espacosVisitBanner()}
+    </main>`;
+
+  /* Todas as abas liberadas no ar. */
+  const livePages = new Set(["inicio", "escola", "proposta", "espacos"]);
   const pageLabels = Object.fromEntries(nav.map(([id, label]) => [id, label]));
 
   const underConstruction = () => `
@@ -893,9 +1045,11 @@
       ? escolaMain()
       : page === "proposta"
         ? propostaMain()
-        : livePages.has(page)
-          ? main
-          : underConstruction();
+        : page === "espacos"
+          ? espacosMain()
+          : livePages.has(page)
+            ? main
+            : underConstruction();
 
   document.querySelector("#site").innerHTML = header() + content;
 
