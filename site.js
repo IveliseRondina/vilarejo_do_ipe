@@ -741,7 +741,7 @@
           ${cta()}
         </div>
         <div class="proposta-hero-image">
-          <img class="proposta-hero-subject" src="images/Exploração da natureza ao ar livre.png" alt="Duas meninas explorando uma folha com lupa ao ar livre cercadas por elementos da natureza" />
+          <img class="proposta-hero-subject" src="images/Exploradores Mirins da Natureza.png" alt="Crianças explorando folhas e elementos da natureza com lupa junto à educadora" />
           <div class="escola-hero-left-fade" aria-hidden="true"></div>
           <div class="proposta-hero-note">
             <p>Grandes descobertas<br>começam com perguntas ${handHeart("script-heart-sm")}</p>
