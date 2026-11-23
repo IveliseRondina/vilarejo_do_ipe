@@ -114,6 +114,14 @@
       <path d="M24 39V25"/>
       <path d="M24 31l-5-4M24 29l5-4"/>
       <path d="M16 29c-4.5-.5-7.5-3.8-7.5-8 0-3.7 2.5-6.8 6-7.6C15.8 9.8 19.5 7.5 24 7.5c4.5 0 8.2 2.3 9.5 5.9 3.5.8 6 3.9 6 7.6 0 4.2-3 7.5-7.5 8"/>
+    </svg>`,
+    bulb: `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M18.5 31.5c0-3.2-4.5-5.5-4.5-11a10 10 0 1 1 20 0c0 5.5-4.5 7.8-4.5 11"/>
+      <path d="M19 35.5h10M20.5 39.5h7M24 6v3M10 20H7M41 20h-3M13.5 10.5l2.2 2.2M34.5 10.5l-2.2 2.2"/>
+    </svg>`,
+    clock: `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="14"/>
+      <path d="M24 15.5V24l5.8 3.6"/>
     </svg>`
   })[name] || "";
 
@@ -302,7 +310,7 @@
     return `<a class="button" href="${formUrl}" target="_blank" rel="noopener noreferrer">${uiIcon("calendar")}<span>${label}</span>${uiIcon("chevron")}</a>`;
   };
 
-  const usesVerticalHeader = page === "inicio" || page === "escola" || page === "sobre";
+  const usesVerticalHeader = page === "inicio" || page === "escola" || page === "sobre" || page === "proposta";
 
   const header = () => `
     <header class="header${usesVerticalHeader ? " header-home" : ""}">
@@ -691,8 +699,173 @@
       ${escolaVisitBanner()}
     </main>`;
 
-  /* Páginas liberadas no ar — adicione os IDs ("proposta", "espacos") conforme ficarem prontas. */
-  const livePages = new Set(["inicio", "escola"]);
+  const propostaVisitBanner = () => `
+    <section class="home-visit escola-visit">
+      <svg class="home-wave home-wave-top" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M760 32 C1030 56 1255 18 1440 32 L1440 78 C1255 46 1045 72 760 32 Z" fill="#efb5a1" opacity="0.9"/>
+        <path d="M0 58 C260 14 520 6 820 34 C1070 56 1265 18 1440 32 L1440 0 L0 0 Z" fill="#ffffff"/>
+      </svg>
+      ${visitLeftFoliage()}
+      <div class="home-visit-inner">
+        <div class="home-visit-copy">
+          <h2>Venha conhecer nossa proposta pedagógica!</h2>
+          <p>Agende uma visita e descubra como é possível aprender com afeto, natureza e propósito.<br>Será um prazer receber sua família!</p>
+          ${visitFlourishSvg()}
+        </div>
+        <div class="home-visit-cta">
+          ${cta()}
+        </div>
+        <div class="home-script">
+          <p>Infâncias<br>que florescem ${handHeart("script-heart-sm")}</p>
+          ${handUnderline("script-underline-sm")}
+        </div>
+      </div>
+      <svg class="home-wave home-wave-bottom" viewBox="0 0 1440 136" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 46 C260 76 540 80 840 56 C1095 36 1285 16 1440 4 L1440 136 L0 136 Z" fill="#f7ce87"/>
+        <path d="M980 96 C1130 62 1295 32 1440 18 L1440 136 L920 136 Z" fill="#c3d6df"/>
+        <path d="M0 102 C160 60 320 66 500 98 C710 134 980 124 1200 104 C1310 94 1390 84 1440 76 L1440 136 L0 136 Z" fill="#ffffff"/>
+      </svg>
+      ${visitBotanical()}
+    </section>
+    ${siteFooter()}`;
+
+  const propostaMain = () => `
+    <main class="home proposta-page">
+      ${svgDefs()}
+      <section class="escola-hero proposta-hero">
+        <div class="escola-hero-copy">
+          <span class="eyebrow">Proposta Pedagógica</span>
+          <h1>Infâncias<br><em>que investigam,<br>criam e florescem</em></h1>
+          <p>Uma pedagogia participativa, que reconhece a criança como protagonista da sua jornada e valoriza suas múltiplas linguagens para descobrir, expressar e inventar o mundo.</p>
+          <i class="escola-accent-bar" aria-hidden="true"></i>
+          ${cta()}
+        </div>
+        <div class="proposta-hero-image">
+          <img class="proposta-hero-subject" src="images/Exploração da natureza ao ar livre.png" alt="Duas meninas explorando uma folha com lupa ao ar livre cercadas por elementos da natureza" />
+          <div class="escola-hero-left-fade" aria-hidden="true"></div>
+          <div class="proposta-hero-note">
+            <p>Grandes descobertas<br>começam com perguntas ${handHeart("script-heart-sm")}</p>
+            ${handUnderline("script-underline-sm")}
+          </div>
+        </div>
+        <svg class="wave-escola-hero-bottom" viewBox="0 0 1440 108" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M510 92 C600 32 710 20 825 68 L825 108 L480 108 Z" fill="#c3d6df" opacity="0.82"/>
+          <path d="M1070 84 C1205 54 1330 24 1440 4 L1440 108 L1020 108 Z" fill="#efb5a1" opacity="0.88"/>
+          <path d="M0 44 C260 72 540 76 820 66 C1085 56 1280 28 1440 54 L1440 108 L0 108 Z" fill="#ffffff"/>
+        </svg>
+      </section>
+
+      <section class="proposta-manifesto">
+        <div class="home-container">
+          <h2>Pedagogia participativa</h2>
+          <div class="proposta-manifesto-grid">
+            <p>Nossa prática baseia-se nos princípios de uma <strong>pedagogia participativa</strong>, fundamentada na imagem de uma criança potente, curiosa e competente, dotada de infinitas linguagens para descobrir, expressar e inventar o mundo. Acreditamos que educar é um processo democrático e compartilhado: a criança não é uma espectadora passiva, mas protagonista ativa que investiga, opina, faz escolhas e coescreve seu cotidiano escolar em constante diálogo com os pares e os educadores.</p>
+            <p>Nesses contextos de escuta atenta e respeito às singularidades, a aprendizagem ganha sentido na experiência viva. O brincar livre, o contato diário com a natureza e a exploração de materiais não estruturados são o coração desse percurso, provocando a imaginação, a autonomia e o pensamento crítico. Aqui, o educador atua como um mediador sensível que documenta, pesquisa e constrói caminhos junto com os pequenos, transformando a curiosidade natural da infância em descobertas profundas, afetuosas e com significado para toda a vida.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="proposta-principles-section">
+        <div class="home-container proposta-principles-header">
+          <h2>Nossos princípios</h2>
+          <p>Uma base sólida para um presente mais significativo e um futuro com mais possibilidades.</p>
+        </div>
+        <div class="proposta-principles-grid">
+          <div><i class="blob-1">${valueIcon("listenLeaf")}</i><strong>Protagonismo</strong><span>A criança no centro<br>do processo.</span></div>
+          <div><i class="blob-4">${valueIcon("bulb")}</i><strong>Múltiplas linguagens</strong><span>Explorar, expressar<br>e inventar o mundo.</span></div>
+          <div><i class="blob-3">${valueIcon("people")}</i><strong>Participação</strong><span>Aprender com e<br>nos encontros.</span></div>
+          <div><i class="blob-1">${valueIcon("leaf")}</i><strong>Natureza</strong><span>O ambiente como<br>educador.</span></div>
+          <div><i class="blob-2">${valueIcon("clock")}</i><strong>Tempo</strong><span>Respeito ao ritmo<br>da infância.</span></div>
+        </div>
+      </section>
+
+      <section class="proposta-highlight-band">
+        <svg class="wave-proposta-highlight-top" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 32 C340 4 720 8 1080 32 C1245 43 1365 36 1440 22 L1440 54 L0 54 Z" fill="#fbf8f2"/>
+        </svg>
+        <div class="proposta-highlight-inner">
+          <aside class="home-quote proposta-quote-left">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p>Acreditamos em uma educação de escuta sensível, onde a infância não é apressada, mas vivida em sua plenitude.</p>
+            <i class="quote-bar" aria-hidden="true"></i>
+            ${aboutBotanical()}
+          </aside>
+          <div class="proposta-curiosity-banner">
+            <div class="curiosity-photo">
+              <img src="images/Explorando uma Flor Amarela.png" alt="Mãos de criança observando uma flor amarela com lupa" />
+            </div>
+            <div class="curiosity-ribbon">
+              <svg class="curiosity-curve" viewBox="0 0 90 260" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 C68 62 78 192 14 260 L90 260 L90 0 Z" fill="#777754"/>
+              </svg>
+              <div class="curiosity-copy">
+                <p>Curiosidade<br>é o primeiro<br>passo para<br>grandes mundos. ${handHeart("script-heart-sm")}</p>
+                ${handUnderline("script-underline-sm")}
+              </div>
+            </div>
+          </div>
+        </div>
+        <svg class="wave-values-bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 24 C320 50 680 48 1040 22 C1210 10 1345 14 1440 26 L1440 60 L0 60 Z" fill="#ffffff"/>
+        </svg>
+      </section>
+
+      <section class="proposta-learning-section">
+        <div class="home-container">
+          <div class="escola-values-header">
+            <h2>Como a aprendizagem acontece?</h2>
+            <p>Através de experiências reais, significativas e cheias de possibilidades.</p>
+          </div>
+          <div class="proposta-learning-grid">
+            <article class="space-card space-honey">
+              <div class="space-photo atelier" role="img" aria-label="Placeholder para foto de exploração e criação">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <div class="space-card-body">
+                <span class="space-accent" aria-hidden="true"></span>
+                <h3>Exploração e criação</h3>
+                <p>Arte, ateliê e diferentes materiais para expressar ideias.</p>
+              </div>
+            </article>
+            <article class="space-card space-olive">
+              <div class="space-photo yard" role="img" aria-label="Placeholder para foto de contato com a natureza">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <div class="space-card-body">
+                <span class="space-accent" aria-hidden="true"></span>
+                <h3>Contato com a natureza</h3>
+                <p>Vivências ao ar livre que estimulam a investigação e o bem-estar.</p>
+              </div>
+            </article>
+            <article class="space-card space-sky">
+              <div class="space-photo room" role="img" aria-label="Placeholder para foto de brincar com intenção">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <div class="space-card-body">
+                <span class="space-accent" aria-hidden="true"></span>
+                <h3>Brincar com intenção</h3>
+                <p>O jogo livre como fonte de descobertas e aprendizagens significativas.</p>
+              </div>
+            </article>
+            <article class="space-card space-peach">
+              <div class="space-photo play" role="img" aria-label="Placeholder para foto de escuta sensível">
+                <span class="photo-hint">Foto da escola</span>
+              </div>
+              <div class="space-card-body">
+                <span class="space-accent" aria-hidden="true"></span>
+                <h3>Escuta sensível</h3>
+                <p>Educadores que observam, acolhem e ampliam as hipóteses infantis.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      ${propostaVisitBanner()}
+    </main>`;
+
+  /* Páginas liberadas no ar — adicione "espacos" quando ficar pronta. */
+  const livePages = new Set(["inicio", "escola", "proposta"]);
   const pageLabels = Object.fromEntries(nav.map(([id, label]) => [id, label]));
 
   const underConstruction = () => `
@@ -718,9 +891,11 @@
     ? homeMain()
     : (page === "escola" || page === "sobre")
       ? escolaMain()
-      : livePages.has(page)
-        ? main
-        : underConstruction();
+      : page === "proposta"
+        ? propostaMain()
+        : livePages.has(page)
+          ? main
+          : underConstruction();
 
   document.querySelector("#site").innerHTML = header() + content;
 

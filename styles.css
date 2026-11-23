@@ -1788,6 +1788,435 @@ nav a.active::after {
 }
 
 /* =========================================================
+   PÁGINA PROPOSTA PEDAGÓGICA
+   ========================================================= */
+.proposta-hero-image {
+  position: relative;
+  min-height: 550px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.proposta-hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 38% 36% at 96% 8%, rgba(44, 36, 22, 0.44) 0%, rgba(44, 36, 22, 0) 100%);
+}
+
+.proposta-hero-subject {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% 36%;
+}
+
+.proposta-hero-note {
+  position: absolute;
+  z-index: 4;
+  right: clamp(18px, 3%, 40px);
+  top: 20px;
+  max-width: 215px;
+  text-align: right;
+  transform: rotate(-3.5deg);
+  pointer-events: none;
+}
+
+.proposta-hero-note p {
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(23px, 2vw, 30px);
+  font-weight: 600;
+  line-height: 1.06;
+  text-shadow: 0 2px 10px rgba(34, 28, 18, 0.62);
+}
+
+.proposta-hero-note .script-underline-sm {
+  margin-left: auto;
+  width: 104px;
+}
+
+.proposta-manifesto {
+  background: #ffffff;
+  padding: 24px 0 36px;
+}
+
+.proposta-manifesto h2 {
+  margin-bottom: 18px;
+}
+
+.proposta-manifesto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 4.5vw, 56px);
+}
+
+.proposta-manifesto-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.68;
+}
+
+.proposta-manifesto-grid strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.proposta-principles-section {
+  background: #ffffff;
+  padding: 20px 0 24px;
+}
+
+.proposta-principles-header {
+  margin-bottom: 24px;
+}
+
+.proposta-principles-header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.proposta-principles-grid {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px clamp(28px, 5.5vw, 76px) 18px;
+}
+
+.proposta-principles-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 14px;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+
+.proposta-principles-grid > div:last-child {
+  border-right: 0;
+}
+
+.proposta-principles-grid i {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+}
+
+.proposta-principles-grid i.blob-1 {
+  border-radius: 56% 44% 48% 52% / 44% 58% 42% 56%;
+  background: rgba(135, 134, 96, 0.22);
+  color: var(--olive-deep);
+}
+
+.proposta-principles-grid i.blob-2 {
+  border-radius: 46% 54% 56% 44% / 52% 44% 56% 48%;
+  background: rgba(239, 181, 161, 0.36);
+  color: #a66c57;
+}
+
+.proposta-principles-grid i.blob-3 {
+  border-radius: 52% 48% 44% 56% / 56% 46% 54% 44%;
+  background: rgba(195, 214, 223, 0.5);
+  color: #5b727d;
+}
+
+.proposta-principles-grid i.blob-4 {
+  border-radius: 44% 56% 52% 48% / 48% 54% 46% 52%;
+  background: rgba(247, 206, 135, 0.4);
+  color: var(--earth-deep);
+}
+
+.proposta-principles-grid svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.proposta-principles-grid strong {
+  margin: 10px 0 3px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.proposta-principles-grid span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.38;
+}
+
+/* Faixa poética do protótipo (citação à esquerda + foto orgânica + faixa oliva à direita) */
+.proposta-highlight-band {
+  position: relative;
+  background: var(--cream);
+}
+
+.wave-proposta-highlight-top {
+  display: block;
+  width: 100%;
+  height: 44px;
+  background: #ffffff;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
+.proposta-highlight-inner {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.88fr) minmax(420px, 1.12fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+  padding: 22px 0 30px clamp(28px, 5.5vw, 76px);
+}
+
+.proposta-quote-left {
+  padding: 40px 44px 36px 86px;
+  max-width: 540px;
+  justify-self: end;
+  width: 100%;
+}
+
+.proposta-quote-left .quote-mark {
+  left: 38px;
+}
+
+.proposta-quote-left .flowers-about {
+  right: auto;
+  left: -34px;
+  bottom: -30px;
+  width: 156px;
+  transform: scaleX(-1);
+}
+
+.proposta-curiosity-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  min-height: 264px;
+  border-radius: 132px 0 0 132px;
+  overflow: hidden;
+  background: linear-gradient(112deg, #777754 0%, #83825c 62%, #6f6f4d 100%);
+  box-shadow: 0 14px 34px rgba(108, 96, 68, 0.12);
+}
+
+.curiosity-photo {
+  position: relative;
+  overflow: hidden;
+  background: #ddd4c3;
+}
+
+.curiosity-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.curiosity-ribbon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px clamp(22px, 3.5vw, 44px) 26px 14px;
+  background: linear-gradient(115deg, #777754 0%, #83825c 65%, #6f6f4d 100%);
+}
+
+.curiosity-curve {
+  position: absolute;
+  left: -62px;
+  top: 0;
+  bottom: 0;
+  width: 66px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.curiosity-copy {
+  position: relative;
+  z-index: 2;
+  transform: rotate(-4.5deg);
+}
+
+.curiosity-copy p {
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(24px, 2.2vw, 31px);
+  font-weight: 600;
+  line-height: 1.08;
+  text-shadow: 0 2px 6px rgba(48, 46, 28, 0.45);
+}
+
+.curiosity-copy .script-underline-sm {
+  width: 120px;
+  margin-left: 4px;
+  margin-top: 4px;
+}
+
+.proposta-learning-section {
+  background: #ffffff;
+  padding: 46px 0 72px;
+}
+
+.proposta-learning-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.proposta-learning-grid .space-photo {
+  height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.space-card.space-peach {
+  background: rgba(239, 181, 161, 0.24);
+}
+
+.space-peach .space-accent {
+  background: #d8967f;
+}
+
+.space-photo.play::after {
+  background: repeating-radial-gradient(circle at 50% 130%, #efb5a1 0 14px, #c3d6df 15px 30px);
+}
+
+.proposta-learning-grid .photo-hint {
+  position: relative;
+  z-index: 1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(48, 39, 28, 0.55);
+}
+
+@media (max-width: 1080px) {
+  .proposta-principles-grid {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 20px;
+  }
+
+  .proposta-principles-grid > div:nth-child(3) {
+    border-right: 0;
+  }
+
+  .proposta-highlight-inner {
+    grid-template-columns: 1fr;
+    padding: 20px clamp(24px, 5vw, 48px) 28px;
+  }
+
+  .proposta-quote-left {
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .proposta-curiosity-banner {
+    border-radius: 32px;
+  }
+
+  .proposta-learning-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .proposta-hero-image {
+    min-height: 380px;
+  }
+
+  .proposta-manifesto-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .proposta-principles-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 8px 20px 22px;
+  }
+
+  .proposta-principles-grid > div:nth-child(3) {
+    border-right: 1px solid var(--line);
+  }
+
+  .proposta-principles-grid > div:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .proposta-hero-image {
+    min-height: 300px;
+  }
+
+  .proposta-hero-note {
+    top: 12px;
+    right: 14px;
+    max-width: 165px;
+  }
+
+  .proposta-hero-note p {
+    font-size: 21px;
+  }
+
+  .proposta-quote-left {
+    padding: 36px 26px 34px 58px;
+  }
+
+  .proposta-quote-left .quote-mark {
+    left: 22px;
+  }
+
+  .proposta-quote-left .flowers-about {
+    width: 112px;
+    left: -14px;
+    bottom: -24px;
+  }
+
+  .proposta-curiosity-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .curiosity-photo {
+    height: 220px;
+  }
+
+  .curiosity-curve {
+    display: none;
+  }
+
+  .curiosity-ribbon {
+    padding: 24px 22px;
+  }
+
+  .proposta-learning-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
    PÁGINAS EM CONSTRUÇÃO (abas ainda em desenvolvimento)
    ========================================================= */
 .construction-page {
