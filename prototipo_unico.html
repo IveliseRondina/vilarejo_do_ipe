@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Vilarejo do Ipê — Educação infantil com afeto, escuta e natureza em Curitiba - PR." />
+  <title>Vilarejo do Ipê | Protótipo Página Única</title>
+  <link rel="stylesheet" href="styles.css?v=23" />
+  <style>
+    /* =========================================================
+       PROTÓTIPO PÁGINA ÚNICA — Fluidez, âncoras suaves e ritmo
+       ========================================================= */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Sticky header translúcido e limpo para navegação na própria página */
+    .header.header-single {
+      position: sticky;
+      top: 0;
+      height: 78px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 2px 16px rgba(145, 122, 87, 0.08);
+      z-index: 40;
+    }
+
+    .header-single .brand {
+      width: 210px;
+      height: 70px;
+    }
+
+    .header-single .brand img {
+      height: 64px;
+    }
+
+    /* Hero da página única com CTA secundário suave para explorar */
+    .single-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .single-hero-actions .outline-link {
+      min-height: 44px;
+      padding: 0 18px;
+    }
+
+    .single-hero .home-hero-copy {
+      padding-top: 64px;
+    }
+
+    /* --- CAPÍTULO 2: A ESCOLA (branco) --- */
+    .single-escola {
+      background: #ffffff;
+      padding: 46px 0 68px;
+      position: relative;
+    }
+
+    .single-escola-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: clamp(32px, 5vw, 68px);
+      align-items: start;
+    }
+
+    .single-section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--earth);
+      text-transform: uppercase;
+      letter-spacing: 4.5px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .single-section-kicker::before {
+      content: "";
+      width: 26px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--honey), var(--peach));
+    }
+
+    .single-escola-copy h2,
+    .single-proposta-copy h2,
+    .single-espacos-copy h2 {
+      font-size: clamp(30px, 3vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.9px;
+      margin: 0 0 16px;
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    .single-escola-copy h2 em,
+    .single-proposta-copy h2 em,
+    .single-espacos-copy h2 em {
+      color: var(--earth);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .single-escola-copy p,
+    .single-proposta-copy p,
+    .single-espacos-copy p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.66;
+    }
+
+    .single-escola-copy p:last-child,
+    .single-proposta-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .single-escola-copy strong,
+    .single-proposta-copy strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .single-escola-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Moldura orgânica suave (sem borda dura) para fotos editoriais internas */
+    .organic-feature-photo {
+      position: relative;
+      margin: 0;
+      border-radius: 38px 26px 42px 28px / 28px 40px 26px 38px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 18px 40px rgba(108, 92, 66, 0.13);
+      background: var(--cream);
+    }
+
+    .organic-feature-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 52% 48%;
+      transition: transform 0.5s ease;
+    }
+
+    .organic-feature-photo:hover img {
+      transform: scale(1.025);
+    }
+
+    .organic-feature-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(44, 36, 22, 0.28) 0%, rgba(44, 36, 22, 0) 38%);
+    }
+
+    .organic-feature-note {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      z-index: 2;
+      color: #ffffff;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(24px, 2vw, 30px);
+      font-weight: 600;
+      line-height: 1.05;
+      text-align: right;
+      transform: rotate(-3.5deg);
+      text-shadow: 0 2px 10px rgba(38, 30, 18, 0.58);
+      pointer-events: none;
+    }
+
+    .organic-feature-note .script-underline-sm {
+      margin-left: auto;
+      width: 96px;
+    }
+
+    .single-escola-quote {
+      min-height: 150px;
+      padding: 34px 44px 30px 70px;
+    }
+
+    .single-escola-quote .quote-mark {
+      left: 28px;
+      top: 16px;
+      font-size: 50px;
+    }
+
+    .single-escola-quote p {
+      font-size: 17.5px;
+      max-width: 390px;
+    }
+
+    .single-escola-quote .flowers-about {
+      width: 142px;
+      right: -18px;
+      bottom: -22px;
+    }
+
+    .single-values-block {
+      margin-top: 56px;
+      padding-top: 44px;
+      border-top: 1px solid var(--line);
+    }
+
+    .single-values-block h3 {
+      margin: 0;
+      color: var(--olive);
+      font-size: clamp(24px, 2.2vw, 30px);
+      letter-spacing: -0.5px;
+      font-weight: 700;
+    }
+
+    /* --- CAPÍTULO 3: PROPOSTA PEDAGÓGICA (marfim creme suave) --- */
+    .single-proposta-wrap {
+      position: relative;
+      background: var(--cream);
+    }
+
+    .wave-to-cream {
+      display: block;
+      width: 100%;
+      height: 52px;
+      background: #ffffff;
+      margin-bottom: -1px;
+      pointer-events: none;
+    }
+
+    .single-proposta-intro {
+      padding: 34px 0 46px;
+    }
+
+    .single-proposta-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: clamp(32px, 5vw, 66px);
+      align-items: center;
+    }
+
+    .single-proposta-photo {
+      aspect-ratio: 16 / 10.6;
+      border-radius: 28px 42px 28px 40px / 38px 26px 40px 28px;
+    }
+
+    .single-proposta-photo img {
+      object-position: 48% 34%;
+    }
+
+    .single-principles-block {
+      padding: 18px 0 38px;
+    }
+
+    .single-principles-header {
+      margin-bottom: 24px;
+    }
+
+    .single-principles-header h3 {
+      margin: 0;
+      color: var(--olive);
+      font-size: clamp(24px, 2.2vw, 30px);
+      letter-spacing: -0.5px;
+      font-weight: 700;
+    }
+
+    .single-principles-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* Faixa poética em destaque dentro da Proposta */
+    .single-highlight-inner {
+      padding-top: 8px;
+      padding-bottom: 42px;
+    }
+
+    /* Como a aprendizagem acontece? */
+    .single-learning-block {
+      padding: 12px 0 48px;
+    }
+
+    .single-learning-block h3 {
+      margin: 0;
+      color: var(--olive);
+      font-size: clamp(24px, 2.2vw, 30px);
+      letter-spacing: -0.5px;
+      font-weight: 700;
+    }
+
+    .single-learning-block .escola-values-header {
+      margin-bottom: 24px;
+    }
+
+    .single-learning-block .space-card {
+      background: #ffffff;
+      border: 1px solid rgba(145, 122, 87, 0.12);
+    }
+
+    .single-learning-block .space-card.space-honey {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(247, 206, 135, 0.24) 100%);
+    }
+
+    .single-learning-block .space-card.space-olive {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(135, 134, 96, 0.16) 100%);
+    }
+
+    .single-learning-block .space-card.space-sky {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(195, 214, 223, 0.34) 100%);
+    }
+
+    .single-learning-block .space-card.space-peach {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(239, 181, 161, 0.25) 100%);
+    }
+
+    .has-photo::after {
+      display: none !important;
+    }
+
+    .has-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .space-card:hover .has-photo img,
+    .espaco-item:hover .has-photo img {
+      transform: scale(1.04);
+    }
+
+    .proposta-learning-grid .space-photo {
+      height: 176px;
+    }
+
+    .pos-criatividade {
+      object-position: center 50%;
+    }
+
+    .pos-natureza {
+      object-position: center 46%;
+    }
+
+    .pos-intencao {
+      object-position: center 48%;
+    }
+
+    .pos-sala {
+      object-position: center 58%;
+    }
+
+    .pos-imaginacao {
+      object-position: center 46%;
+    }
+
+    /* --- CAPÍTULO 4: NOSSOS ESPAÇOS (branco) --- */
+    .single-espacos {
+      background: #ffffff;
+      padding: 44px 0 74px;
+      position: relative;
+    }
+
+    .single-espacos-hero-row {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: clamp(28px, 4.8vw, 60px);
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .single-espacos-copy .espacos-mini-quote {
+      margin-top: 22px;
+      max-width: 440px;
+    }
+
+    .single-espacos-photo {
+      aspect-ratio: 16 / 10.2;
+    }
+
+    .single-espacos-photo img {
+      object-position: 54% 62%;
+    }
+
+    /* Botão flutuante discreto "Voltar ao topo" */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 38;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(145, 122, 87, 0.26);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--earth-deep);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(108, 92, 66, 0.16);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--earth);
+      color: #ffffff;
+      border-color: var(--earth);
+    }
+
+    .back-to-top svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Responsivo página única */
+    @media (max-width: 960px) {
+      .header.header-single {
+        height: 68px;
+      }
+
+      .header-single .brand {
+        width: auto;
+        height: 58px;
+      }
+
+      .header-single .brand img {
+        height: 52px;
+      }
+
+      .single-escola-grid,
+      .single-proposta-grid,
+      .single-espacos-hero-row {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .single-proposta-grid .organic-feature-photo {
+        order: -1;
+      }
+
+      .single-values-block {
+        margin-top: 40px;
+        padding-top: 32px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .single-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .single-hero-actions .button,
+      .single-hero-actions .outline-link {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .single-escola-quote {
+        padding: 32px 24px 28px 54px;
+      }
+
+      .single-escola-quote .quote-mark {
+        left: 18px;
+      }
+
+      .single-escola-quote .flowers-about {
+        width: 112px;
+        right: -6px;
+      }
+    }
+  </style>
+</head>
+
+<body data-page="unico">
+  <div id="site-unico"></div>
+  <script src="config.js?v=23"></script>
+  <script>
+    (() => {
+      const config = window.SITE_CONFIG || {};
+      const formUrl = config.formUrl || "#";
+
+      const sections = [
+        ["inicio", "Início"],
+        ["escola", "A Escola"],
+        ["proposta", "Proposta Pedagógica"],
+        ["espacos", "Nossos Espaços"]
+      ];
+
+      const uiIcon = (name) => ({
+        calendar: `<svg class="ic-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M12 14h2M16 14h.5M8 17.5h2M12 17.5h2" stroke-width="2.2"/></svg>`,
+        chevron: `<svg class="ic-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg>`,
+        chevronDown: `<svg class="ic-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg>`,
+        arrowUp: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>`,
+        instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+        whatsapp: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9.7 8.4c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.6 2.9.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.5-.3l-1.5-.8c-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.1-.3.2-.5.1-.3-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4l-.7-1.6Z" fill="currentColor" stroke="none"/></svg>`,
+        pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-6.2 6.5-11.2a6.5 6.5 0 1 0-13 0C5.5 14.8 12 21 12 21Z" fill="currentColor" stroke="none"/><circle cx="12" cy="9.6" r="2.4" fill="#fff" stroke="none"/></svg>`,
+        menu: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`
+      })[name] || "";
+
+      const valueIcon = (name) => ({
+        leaf: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 39C23 26 22 17 15 10C10 15 9 23 14 29C17 32 20 33 23 33"/><path d="M15 10C22 12 26 19 23 33"/><path d="M23 35C24 27 29 22 36 19C36 26 32 32 25 32"/><path d="M23 39v-7"/></svg>`,
+        heart: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 38S10 29 10 18.5C10 12.6 15.2 9.5 20 12.2C22 13.3 23.2 14.8 24 16.3C24.8 14.8 26 13.3 28 12.2C32.8 9.5 38 12.6 38 18.5C38 29 24 38 24 38Z"/></svg>`,
+        people: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="4.5"/><circle cx="13" cy="18.5" r="3.6"/><circle cx="35" cy="18.5" r="3.6"/><path d="M16 37v-5.5c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5V37"/><path d="M7.5 36.5v-3.5c0-3.4 2.4-6 5.8-6 1.5 0 2.8.5 3.8 1.3"/><path d="M40.5 36.5v-3.5c0-3.4-2.4-6-5.8-6-1.5 0-2.8.5-3.8 1.3"/></svg>`,
+        person: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20.5" cy="15.5" r="5.4"/><path d="M11 38v-4.5c0-5.2 4.2-9 9.5-9s9.5 3.8 9.5 9V38"/><path class="accent-rays" d="M32 13l4.5-3.5M34.5 20.5h5.5M32.5 27.5l4.2 2.8"/></svg>`,
+        sprout: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 38V22"/><path d="M24 25C24 16 17 11 10 12C10 20 15 26 24 25Z"/><path d="M24 23C24 15 31 10 38 11C38 19 33 24 24 23Z"/></svg>`,
+        listenLeaf: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M36 11C20 12 12 20 12 31c0 4 3 7 7 7 11 0 17-9 17-27Z"/><path d="M10 39c6-10 12-15 21-20"/></svg>`,
+        sun: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="7.5"/><path d="M24 9v4.5M24 34.5V39M9 24h4.5M34.5 24H39M13.4 13.4l3.2 3.2M31.4 31.4l3.2 3.2M34.6 13.4l-3.2 3.2M16.6 31.4l-3.2 3.2"/></svg>`,
+        tree: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39V25"/><path d="M24 31l-5-4M24 29l5-4"/><path d="M16 29c-4.5-.5-7.5-3.8-7.5-8 0-3.7 2.5-6.8 6-7.6C15.8 9.8 19.5 7.5 24 7.5c4.5 0 8.2 2.3 9.5 5.9 3.5.8 6 3.9 6 7.6 0 4.2-3 7.5-7.5 8"/></svg>`,
+        bulb: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18.5 31.5c0-3.2-4.5-5.5-4.5-11a10 10 0 1 1 20 0c0 5.5-4.5 7.8-4.5 11"/><path d="M19 35.5h10M20.5 39.5h7M24 6v3M10 20H7M41 20h-3M13.5 10.5l2.2 2.2M34.5 10.5l-2.2 2.2"/></svg>`,
+        clock: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M24 15.5V24l5.8 3.6"/></svg>`,
+        house: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 22.5L24 10l15 12.5"/><path d="M13.5 19.5V37h21V19.5"/><path d="M20.5 37v-8.5h7V37"/></svg>`,
+        palette: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9.5C15.5 9.5 9 15.8 9 23.6c0 7.6 6.1 13.9 14.5 13.9 2.4 0 4-1.3 4-3.2 0-1.1-.5-1.9-.9-2.5-.5-.8-.2-2 .9-2.2h3.4c4.7 0 8.1-3.3 8.1-7.8C39 14.8 32.3 9.5 24 9.5Z"/><circle cx="17.5" cy="21" r="1.8" fill="currentColor" stroke="none"/><circle cx="23.5" cy="16.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="30" cy="19.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="18.5" cy="28" r="1.8" fill="currentColor" stroke="none"/></svg>`
+      })[name] || "";
+
+      const handHeart = (className = "hand-heart") => `
+        <svg class="${className}" viewBox="0 0 38 36" aria-hidden="true">
+          <path d="M19 31.5C15.5 27.2 5.5 20.8 4.8 13.2C4.3 7.6 9.3 4.5 14 6.6C16.7 7.8 18.1 10 19.2 12.2C20.5 9.6 22.8 6.8 26.3 6.2C31.2 5.4 34.4 9.5 33.4 14.5C32.1 21.1 23.6 26.4 19 31.5Z"/>
+        </svg>`;
+
+      const handUnderline = (className = "hand-underline") => `
+        <svg class="${className}" viewBox="0 0 130 22" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M5 17C38 8 82 5 125 6.5"/>
+        </svg>`;
+
+      const sunRaysSvg = () => `
+        <svg class="sun-rays" viewBox="0 0 64 58" aria-hidden="true">
+          <path d="M46 12L35 5"/><path d="M38 25L18 19"/><path d="M35 39L16 42"/>
+        </svg>`;
+
+      const visitFlourishSvg = () => `
+        <svg class="visit-flourish" viewBox="0 0 92 44" aria-hidden="true">
+          <path class="flourish-curve" d="M4 7C20 2 35 6 47 16"/>
+          <path class="flourish-heart" d="M68 38C64.5 33 55 26 55.2 18.8C55.4 13.6 60.4 11.2 64.5 13.6C66.6 14.8 67.8 16.9 68.7 19C69.8 16.5 72.1 13.4 75.6 13.2C80.1 12.9 82.8 16.8 81.6 21.5C80 27.6 72.2 33 68 38Z"/>
+        </svg>`;
+
+      const svgDefs = () => `
+        <svg class="svg-defs" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="ipePetalA" cx="50%" cy="85%" r="85%">
+              <stop offset="0%" stop-color="#c98b40"/><stop offset="38%" stop-color="#efb961"/>
+              <stop offset="80%" stop-color="#f7ce87"/><stop offset="100%" stop-color="#fbe1ae"/>
+            </radialGradient>
+            <radialGradient id="ipePetalB" cx="20%" cy="55%" r="85%">
+              <stop offset="0%" stop-color="#bd7f38"/><stop offset="44%" stop-color="#ebb459"/>
+              <stop offset="85%" stop-color="#f5c97d"/><stop offset="100%" stop-color="#fae0a9"/>
+            </radialGradient>
+            <radialGradient id="ipePetalC" cx="75%" cy="70%" r="85%">
+              <stop offset="0%" stop-color="#c4853c"/><stop offset="45%" stop-color="#f0bd68"/>
+              <stop offset="100%" stop-color="#fae2b0"/>
+            </radialGradient>
+            <radialGradient id="ipeCore" cx="45%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#f9dc9e"/><stop offset="55%" stop-color="#bd8146"/>
+              <stop offset="100%" stop-color="#917a57"/>
+            </radialGradient>
+            <linearGradient id="leafDark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#979772"/><stop offset="55%" stop-color="#878660"/>
+              <stop offset="100%" stop-color="#666647"/>
+            </linearGradient>
+            <linearGradient id="leafSoft" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#767653"/><stop offset="65%" stop-color="#94946e"/>
+              <stop offset="100%" stop-color="#adb089"/>
+            </linearGradient>
+            <symbol id="ipe-blossom" viewBox="-34 -34 68 68">
+              <g>
+                <path d="M-1 -3 C-9 -10 -15 -23 -6 -29 C-1 -32 5 -31 9 -27 C16 -20 10 -9 2 -3 Z" fill="url(#ipePetalA)"/>
+                <path d="M3 -2 C11 -10 24 -12 29 -3 C32 2 29 9 23 11 C15 14 7 7 2 1 Z" fill="url(#ipePetalB)"/>
+                <path d="M2 2 C12 6 20 18 14 26 C10 30 3 30 -1 25 C-6 19 -1 9 0 3 Z" fill="url(#ipePetalC)"/>
+                <path d="M-2 2 C-7 12 -18 21 -26 16 C-31 12 -31 4 -26 -1 C-20 -6 -9 -1 -3 0 Z" fill="url(#ipePetalB)"/>
+                <path d="M-3 -1 C-13 -4 -24 -14 -19 -23 C-16 -28 -9 -28 -5 -22 C0 -16 -1 -6 -1 -2 Z" fill="url(#ipePetalA)"/>
+                <path d="M0 -4 C-3 -11 -2 -18 1 -23 M3 -1 C10 -4 17 -3 22 0 M1 3 C5 10 8 16 7 21 M-3 2 C-10 6 -16 9 -21 8 M-3 -2 C-10 -8 -14 -14 -14 -19" stroke="#917a57" stroke-width="1" stroke-linecap="round" opacity="0.38" fill="none"/>
+                <circle cx="0" cy="0" r="6.2" fill="url(#ipeCore)"/>
+                <circle cx="-1.6" cy="-1.4" r="2.1" fill="#fff4d2" opacity="0.78"/>
+                <circle cx="2.2" cy="1.4" r="1.3" fill="#785e3e" opacity="0.6"/>
+                <circle cx="-1.8" cy="2.2" r="1.2" fill="#785e3e" opacity="0.55"/>
+                <circle cx="2" cy="-2" r="1.1" fill="#785e3e" opacity="0.52"/>
+              </g>
+            </symbol>
+            <symbol id="ipe-bud" viewBox="-16 -18 32 36">
+              <path d="M0 10 C-7 3 -9 -8 -2 -14 C2 -17 6 -14 8 -9 C10 -2 5 6 0 10 Z" fill="url(#ipePetalA)"/>
+              <path d="M0 10 C-4 5 -5 -1 -1 -5 C2 -7 5 -4 5 1 C5 5 3 8 0 10 Z" fill="#7c7c58"/>
+            </symbol>
+          </defs>
+        </svg>`;
+
+      const leftHeroBotanical = () => `
+        <svg class="botanical botanical-left-hero" viewBox="0 0 210 380" aria-hidden="true">
+          <g fill="none" stroke="#6f7050" stroke-linecap="round">
+            <path d="M-8 18 C22 52 38 118 20 198 C10 245 -4 282 -10 335" stroke-width="3.6"/>
+            <path d="M-4 328 C14 275 45 232 95 198" stroke-width="3.2"/>
+            <path d="M18 265 C46 250 74 242 112 246" stroke-width="2.4"/>
+            <path d="M46 226 C55 198 68 180 86 168" stroke-width="2.2"/>
+          </g>
+          <g>
+            <path d="M-4 72 C18 68 32 82 26 104 C8 102 -6 88 -4 72 Z" fill="url(#leafDark)"/>
+            <path d="M16 146 C36 130 58 136 56 156 C38 164 20 160 16 146 Z" fill="url(#leafSoft)"/>
+            <path d="M10 250 C-6 234 -8 208 8 198 C20 212 22 236 10 250 Z" fill="url(#leafDark)"/>
+            <path d="M36 286 C58 272 82 276 80 296 C60 306 42 300 36 286 Z" fill="url(#leafDark)"/>
+            <path d="M10 326 C34 316 58 324 52 344 C30 350 14 342 10 326 Z" fill="url(#leafSoft)"/>
+            <path d="M62 244 C80 230 100 234 98 250 C82 256 68 254 62 244 Z" fill="url(#leafSoft)"/>
+          </g>
+          <g class="ipe-cluster">
+            <use href="#ipe-blossom" x="56" y="138" width="60" height="60" transform="rotate(-14 86 168)"/>
+            <use href="#ipe-blossom" x="88" y="162" width="68" height="68" transform="rotate(12 122 196)"/>
+            <use href="#ipe-blossom" x="48" y="176" width="58" height="58" transform="rotate(-28 77 205)"/>
+            <use href="#ipe-blossom" x="94" y="210" width="64" height="64" transform="rotate(24 126 242)"/>
+            <use href="#ipe-blossom" x="62" y="220" width="50" height="50" transform="rotate(-8 87 245)"/>
+            <use href="#ipe-bud" x="128" y="150" width="22" height="26" transform="rotate(25 139 163)"/>
+          </g>
+        </svg>`;
+
+      const aboutBotanical = () => `
+        <svg class="botanical flowers-about" viewBox="0 0 210 175" aria-hidden="true">
+          <g fill="none" stroke="#757554" stroke-linecap="round">
+            <path d="M138 168 C134 128 136 92 146 58" stroke-width="2.6"/>
+            <path d="M138 168 C110 144 82 126 48 110" stroke-width="2.3"/>
+            <path d="M138 168 C158 140 174 114 186 84" stroke-width="2.2"/>
+            <path d="M138 168 C124 150 108 138 92 132" stroke-width="2"/>
+          </g>
+          <g>
+            <path d="M140 132 C158 118 176 120 174 134 C160 142 146 140 140 132 Z" fill="url(#leafDark)"/>
+            <path d="M124 140 C106 132 94 138 96 150 C108 156 120 150 124 140 Z" fill="url(#leafSoft)"/>
+            <path d="M148 154 C168 146 184 152 178 164 C164 168 152 162 148 154 Z" fill="url(#leafSoft)"/>
+            <path d="M112 118 C116 102 128 96 134 106 C130 118 120 124 112 118 Z" fill="url(#leafDark)"/>
+          </g>
+          <g class="ipe-cluster">
+            <use href="#ipe-blossom" x="112" y="20" width="66" height="66" transform="rotate(-8 145 53)"/>
+            <use href="#ipe-blossom" x="156" y="54" width="48" height="48" transform="rotate(18 180 78)"/>
+            <use href="#ipe-blossom" x="22" y="84" width="52" height="52" transform="rotate(-22 48 110)"/>
+            <use href="#ipe-blossom" x="68" y="106" width="44" height="44" transform="rotate(10 90 128)"/>
+            <use href="#ipe-bud" x="108" y="64" width="18" height="22" transform="rotate(-26 117 75)"/>
+          </g>
+        </svg>`;
+
+      const visitLeftFoliage = () => `
+        <svg class="botanical foliage-visit-left" viewBox="0 0 210 320" aria-hidden="true">
+          <g opacity="0.26" fill="none" stroke="#f5f1e6" stroke-width="1.4" stroke-linecap="round">
+            <path d="M-12 220 C26 196 68 206 94 242 C60 264 18 258 -12 220 Z"/>
+            <path d="M-8 222 C28 226 62 232 90 241"/>
+            <path d="M-10 278 C24 252 64 260 88 294 C52 314 14 308 -10 278 Z"/>
+            <path d="M-6 279 C26 282 58 286 82 293"/>
+          </g>
+          <g>
+            <path d="M-8 148 C6 102 42 64 88 54 C84 102 48 144 -8 148 Z" fill="url(#leafDark)"/>
+            <path d="M-6 146 C26 112 56 82 86 56" fill="none" stroke="#f5f1e6" stroke-width="1.5" opacity="0.72" stroke-linecap="round"/>
+            <path d="M-12 132 C-16 86 -2 40 24 14 C36 52 24 100 -12 132 Z" fill="#6f704e"/>
+            <path d="M-10 126 C-2 84 10 46 23 18" fill="none" stroke="#f5f1e6" stroke-width="1.3" opacity="0.62" stroke-linecap="round"/>
+            <path d="M-6 160 C34 134 94 128 142 150 C104 186 44 192 -6 160 Z" fill="url(#leafSoft)"/>
+            <path d="M-4 160 C44 152 94 148 138 150" fill="none" stroke="#f8f5ec" stroke-width="1.5" opacity="0.78" stroke-linecap="round"/>
+            <path d="M26 156 C38 146 52 140 66 138 M56 153 C68 146 82 142 96 142 M46 159 C60 166 76 170 92 170" fill="none" stroke="#f8f5ec" stroke-width="1" opacity="0.48" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+
+      const visitBotanical = () => `
+        <svg class="botanical flowers-visit" viewBox="0 0 240 260" aria-hidden="true">
+          <g fill="none" stroke="#6f704f" stroke-linecap="round">
+            <path d="M124 260 C122 195 130 144 160 88" stroke-width="4.2"/>
+            <path d="M124 260 C118 200 100 150 68 114" stroke-width="3.6"/>
+            <path d="M124 260 C104 214 82 184 52 164" stroke-width="3"/>
+            <path d="M128 214 C150 184 168 164 188 144" stroke-width="3"/>
+          </g>
+          <g>
+            <path d="M134 198 C166 174 202 178 200 202 C176 218 148 214 134 198 Z" fill="url(#leafDark)"/>
+            <path d="M114 210 C82 194 46 202 48 224 C74 236 102 228 114 210 Z" fill="url(#leafSoft)"/>
+            <path d="M138 160 C166 136 196 138 194 160 C172 174 150 172 138 160 Z" fill="url(#leafSoft)"/>
+            <path d="M108 176 C84 156 58 158 58 178 C78 190 98 188 108 176 Z" fill="url(#leafDark)"/>
+            <path d="M132 232 C164 218 194 224 188 246 C162 254 140 246 132 232 Z" fill="url(#leafDark)"/>
+          </g>
+          <g class="ipe-cluster">
+            <use href="#ipe-blossom" x="34" y="42" width="76" height="76" transform="rotate(-16 72 80)"/>
+            <use href="#ipe-blossom" x="118" y="64" width="80" height="80" transform="rotate(14 158 104)"/>
+            <use href="#ipe-blossom" x="76" y="102" width="68" height="68" transform="rotate(-6 110 136)"/>
+            <use href="#ipe-blossom" x="16" y="128" width="78" height="78" transform="rotate(-24 55 167)"/>
+            <use href="#ipe-blossom" x="116" y="136" width="66" height="66" transform="rotate(20 149 169)"/>
+            <use href="#ipe-bud" x="108" y="40" width="22" height="26" transform="rotate(10 119 53)"/>
+            <use href="#ipe-bud" x="178" y="120" width="20" height="24" transform="rotate(34 188 132)"/>
+          </g>
+        </svg>`;
+
+      const cta = (label = "Agende uma visita", variant = "full") => {
+        if (variant === "plain") {
+          return `<a class="button button-plain" href="${formUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+        }
+        return `<a class="button" href="${formUrl}" target="_blank" rel="noopener noreferrer">${uiIcon("calendar")}<span>${label}</span>${uiIcon("chevron")}</a>`;
+      };
+
+      document.querySelector("#site-unico").innerHTML = `
+        <header class="header header-single">
+          <a class="brand" href="#inicio" aria-label="Vilarejo do Ipê, voltar ao início">
+            <img src="images/logo_horizontal.png" alt="Vilarejo do Ipê Educação Infantil" />
+          </a>
+          <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">${uiIcon("menu")}</button>
+          <nav aria-label="Navegação da página">
+            ${sections.map(([id, label], i) => `<a class="${i === 0 ? "active" : ""}" data-section="${id}" href="#${id}">${label}</a>`).join("")}
+          </nav>
+          ${cta("Agende uma visita", "plain")}
+        </header>
+
+        <main class="home single-page">
+          ${svgDefs()}
+
+          <!-- =================================================
+               1. INÍCIO — Hero principal + 4 pilares essenciais
+               ================================================= -->
+          <div class="home-top-stage">
+            <section id="inicio" class="home-hero single-hero">
+              <div class="home-hero-copy">
+                <h1>Um lugar de<br><em>infância, tempo<br>e natureza</em></h1>
+                <p>Educação infantil com afeto, escuta e respeito, onde cada criança pode ser quem é e descobrir o mundo ao seu jeito.</p>
+                <div class="single-hero-actions">
+                  ${cta()}
+                  <a class="outline-link" href="#escola"><span>Conheça a escola</span>${uiIcon("chevronDown")}</a>
+                </div>
+              </div>
+              <div class="home-hero-image">
+                <div class="hero-peach-accent" aria-hidden="true"></div>
+                <div class="hero-backdrop" aria-hidden="true"></div>
+                <img class="hero-subject" src="images/Menina com Flores de Ipê Amarelo.png" alt="Menina sorrindo segurando flores de ipê amarelo" />
+                <div class="hero-left-fade" aria-hidden="true"></div>
+                ${sunRaysSvg()}
+                <div class="hero-note">
+                  <p>Grandes<br>descobertas<br>começam na<br>infância ${handHeart("hero-heart")}</p>
+                  ${handUnderline("hero-underline")}
+                </div>
+              </div>
+            </section>
+            ${leftHeroBotanical()}
+
+            <div class="home-values-wrap">
+              <svg class="wave-values-top" viewBox="0 0 1440 104" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M510 88 C585 32 685 16 790 66 L790 104 L480 104 Z" fill="#c3d6df" opacity="0.88"/>
+                <path d="M1080 82 C1210 52 1330 22 1440 2 L1440 104 L1030 104 Z" fill="#efb5a1"/>
+                <path d="M0 40 C240 68 490 72 760 62 C1030 52 1255 24 1440 48 L1440 104 L0 104 Z" fill="#fbf8f2"/>
+              </svg>
+              <div class="home-values-band">
+                <div class="home-values">
+                  <div><i class="blob-1">${valueIcon("leaf")}</i><strong>Natureza</strong><span>Aprender em contato<br>com o mundo real</span></div>
+                  <div><i class="blob-2 peach">${valueIcon("heart")}</i><strong>Afeto</strong><span>Relações que<br>acolhem e fortalecem</span></div>
+                  <div><i class="blob-3 sky">${valueIcon("people")}</i><strong>Parceria</strong><span>Família e escola<br>lado a lado</span></div>
+                  <div><i class="blob-4 honey">${valueIcon("person")}</i><strong>Indivíduo</strong><span>Crianças únicas,<br>com múltiplas potências</span></div>
+                </div>
+                <svg class="wave-values-bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 12 C110 4 210 18 290 42 L0 60 Z" fill="#c3d6df" opacity="0.58"/>
+                  <path d="M0 24 C320 50 680 48 1040 22 C1210 10 1345 14 1440 26 L1440 60 L0 60 Z" fill="#ffffff"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               2. A ESCOLA — História, fachada e Nossos Valores
+               ================================================= -->
+          <section id="escola" class="single-escola">
+            <div class="home-container">
+              <div class="single-escola-grid">
+                <div class="single-escola-copy">
+                  <span class="single-section-kicker">A Escola</span>
+                  <h2>Um lugar de <em>infância</em></h2>
+                  <p><strong>O Vilarejo do Ipê</strong> é uma escola de educação infantil que nasce do desejo de ser uma extensão do cuidado, do afeto e do respeito que cada criança vivencia em seu lar. Acreditamos na construção de uma comunidade escolar próxima, acolhedora e genuinamente comprometida com as singularidades de cada infância, na qual gestão, equipe pedagógica e famílias caminham juntas, cultivando relações pautadas pela confiança, pelo diálogo e pela transparência.</p>
+                  <p>Honrar o tempo da infância é o que inspira o nosso olhar e orienta a nossa prática. Entendemos a escola como um lugar de vida, encontros, relações e descobertas, onde crescer é um processo que acontece naturalmente, no tempo de cada criança, e que pede presença, escuta sensível e ambientes cuidadosamente pensados, sem pressa. Aqui, a criança é reconhecida em sua integralidade: um ser potente, curioso, ativo e portador de saberes, que constrói conhecimentos a partir de suas experiências e de suas relações com o mundo. Em constante diálogo com a natureza, encontra nos espaços externos e no contato com os elementos naturais oportunidades para explorar, investigar, sentir e descobrir, transformando o cotidiano em experiências significativas, sensíveis e cheias de encantamento.</p>
+                </div>
+
+                <div class="single-escola-visual">
+                  <figure class="organic-feature-photo">
+                    <img src="images/Casa de Pedra sob Flores Douradas.png" alt="Fachada acolhedora de pedra do Vilarejo do Ipê cercada por flores douradas" />
+                    <figcaption class="organic-feature-note">
+                      <span>Natureza também educa ${handHeart("script-heart-sm")}</span>
+                      ${handUnderline("script-underline-sm")}
+                    </figcaption>
+                  </figure>
+                  <aside class="home-quote single-escola-quote">
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p>Mais do que uma escola, o Vilarejo é uma comunidade de acolhimento. Um espaço onde o afeto guia as relações, o ritmo de cada criança é respeitado e as memórias mais bonitas da infância ganham vida.</p>
+                    <i class="quote-bar" aria-hidden="true"></i>
+                    ${aboutBotanical()}
+                  </aside>
+                </div>
+              </div>
+
+              <div class="single-values-block">
+                <div class="escola-values-header">
+                  <h3>Nossos valores</h3>
+                  <p>No <strong>Vilarejo do Ipê</strong>, cada escolha é guiada por valores que sustentam nossa forma de ver e viver a infância.</p>
+                </div>
+                <div class="escola-values-grid">
+                  <div class="value-pill pill-olive"><i>${valueIcon("sprout")}</i><span>Respeito<br>à infância</span></div>
+                  <div class="value-pill pill-peach"><i>${valueIcon("listenLeaf")}</i><span>Escuta<br>sensível</span></div>
+                  <div class="value-pill pill-peach-soft"><i>${valueIcon("heart")}</i><span>Vínculos<br>verdadeiros</span></div>
+                  <div class="value-pill pill-honey"><i>${valueIcon("sun")}</i><span>Curiosidade e<br>alegria de aprender</span></div>
+                  <div class="value-pill pill-sky"><i>${valueIcon("people")}</i><span>Comunidade e<br>pertencimento</span></div>
+                  <div class="value-pill pill-olive-soft"><i>${valueIcon("tree")}</i><span>Cuidado com<br>a natureza</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================
+               3. PROPOSTA PEDAGÓGICA — Prática, princípios e vivências
+               ================================================= -->
+          <section id="proposta" class="single-proposta-wrap">
+            <svg class="wave-to-cream" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 36 C340 4 700 8 1060 34 C1230 46 1355 38 1440 24 L1440 60 L0 60 Z" fill="#fbf8f2"/>
+            </svg>
+
+            <div class="single-proposta-intro">
+              <div class="home-container single-proposta-grid">
+                <figure class="organic-feature-photo single-proposta-photo">
+                  <img src="images/Exploradores Mirins da Natureza.png" alt="Crianças explorando folhas e elementos naturais com lupa junto à educadora" />
+                  <figcaption class="organic-feature-note">
+                    <span>Grandes descobertas<br>começam com perguntas ${handHeart("script-heart-sm")}</span>
+                    ${handUnderline("script-underline-sm")}
+                  </figcaption>
+                </figure>
+
+                <div class="single-proposta-copy">
+                  <span class="single-section-kicker">Proposta Pedagógica</span>
+                  <h2>Infâncias <em>que investigam, criam e florescem</em></h2>
+                  <p>Nossa prática baseia-se nos princípios de uma <strong>pedagogia participativa</strong>, fundamentada na imagem de uma criança potente, curiosa e competente, dotada de infinitas linguagens para descobrir, expressar e inventar o mundo. Acreditamos que educar é um processo democrático e compartilhado: a criança não é uma espectadora passiva, mas protagonista ativa que investiga, opina, faz escolhas e coescreve seu cotidiano escolar em constante diálogo com os pares e os educadores.</p>
+                  <p>Nesses contextos de escuta atenta e respeito às singularidades, a aprendizagem ganha sentido na experiência viva. O brincar livre, o contato diário com a natureza e a exploração de materiais não estruturados são o coração desse percurso, provocando a imaginação, a autonomia e o pensamento crítico. Aqui, o educador atua como um mediador sensível que documenta, pesquisa e constrói caminhos junto com os pequenos, transformando a curiosidade natural da infância em descobertas profundas, afetuosas e com significado para toda a vida.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="single-principles-block">
+              <div class="home-container single-principles-header">
+                <h3>Nossos princípios</h3>
+                <p>Uma base sólida para um presente mais significativo e um futuro com mais possibilidades.</p>
+              </div>
+              <div class="proposta-principles-grid">
+                <div><i class="blob-1">${valueIcon("listenLeaf")}</i><strong>Protagonismo</strong><span>A criança no centro<br>do processo.</span></div>
+                <div><i class="blob-4">${valueIcon("bulb")}</i><strong>Múltiplas linguagens</strong><span>Explorar, expressar<br>e inventar o mundo.</span></div>
+                <div><i class="blob-3">${valueIcon("people")}</i><strong>Participação</strong><span>Aprender com e<br>nos encontros.</span></div>
+                <div><i class="blob-1">${valueIcon("leaf")}</i><strong>Natureza</strong><span>O ambiente como<br>educador.</span></div>
+                <div><i class="blob-2">${valueIcon("clock")}</i><strong>Tempo</strong><span>Respeito ao ritmo<br>da infância.</span></div>
+              </div>
+            </div>
+
+            <div class="proposta-highlight-inner single-highlight-inner">
+              <aside class="home-quote proposta-quote-left">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <p>Acreditamos em uma educação de escuta sensível, onde a infância não é apressada, mas vivida em sua plenitude.</p>
+                <i class="quote-bar" aria-hidden="true"></i>
+                ${aboutBotanical()}
+              </aside>
+              <div class="proposta-curiosity-banner">
+                <div class="curiosity-photo">
+                  <img src="images/Explorando uma Flor Amarela.png" alt="Mãos de criança observando uma flor amarela com lupa" />
+                </div>
+                <div class="curiosity-ribbon">
+                  <svg class="curiosity-curve" viewBox="0 0 90 260" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 0 C68 62 78 192 14 260 L90 260 L90 0 Z" fill="#777754"/>
+                  </svg>
+                  <div class="curiosity-copy">
+                    <p>Curiosidade<br>é o primeiro<br>passo para<br>grandes mundos. ${handHeart("script-heart-sm")}</p>
+                    ${handUnderline("script-underline-sm")}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="single-learning-block">
+              <div class="home-container">
+                <div class="escola-values-header">
+                  <h3>Como a aprendizagem acontece?</h3>
+                  <p>Através de experiências reais, significativas e cheias de possibilidades.</p>
+                </div>
+                <div class="proposta-learning-grid">
+                  <article class="space-card space-honey">
+                    <div class="space-photo has-photo"><img class="pos-criatividade" src="images/exploracao_criacao.jpeg" alt="Mesa de exploração sensorial com tigela de flores amarelas, folhas, areia e utensílios" /></div>
+                    <div class="space-card-body"><span class="space-accent" aria-hidden="true"></span><h3>Exploração e criação</h3><p>Arte, ateliê e diferentes materiais para expressar ideias.</p></div>
+                  </article>
+                  <article class="space-card space-olive">
+                    <div class="space-photo has-photo"><img class="pos-natureza" src="images/contato_com_a_natureza.jpeg" alt="Mãos de criança plantando uma muda verde diretamente na terra" /></div>
+                    <div class="space-card-body"><span class="space-accent" aria-hidden="true"></span><h3>Contato com a natureza</h3><p>Vivências ao ar livre que estimulam a investigação e o bem-estar.</p></div>
+                  </article>
+                  <article class="space-card space-sky">
+                    <div class="space-photo has-photo"><img class="pos-intencao" src="images/brinca_com_intenção.jpeg" alt="Crianças explorando flores amarelas, tintas e livros sobre abelhas no deck de madeira" /></div>
+                    <div class="space-card-body"><span class="space-accent" aria-hidden="true"></span><h3>Brincar com intenção</h3><p>O jogo livre como fonte de descobertas e aprendizagens significativas.</p></div>
+                  </article>
+                  <article class="space-card space-peach">
+                    <div class="space-photo play" role="img" aria-label="Placeholder para foto de escuta sensível"><span class="photo-hint">Foto da escola</span></div>
+                    <div class="space-card-body"><span class="space-accent" aria-hidden="true"></span><h3>Escuta sensível</h3><p>Educadores que observam, acolhem e ampliam as hipóteses infantis.</p></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <svg class="wave-values-bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 12 C110 4 210 18 290 42 L0 60 Z" fill="#c3d6df" opacity="0.52"/>
+              <path d="M0 24 C320 50 680 48 1040 22 C1210 10 1345 14 1440 26 L1440 60 L0 60 Z" fill="#ffffff"/>
+            </svg>
+          </section>
+
+          <!-- =================================================
+               4. NOSSOS ESPAÇOS — Jardim + 5 ambientes + card poético
+               ================================================= -->
+          <section id="espacos" class="single-espacos">
+            <div class="home-container">
+              <div class="single-espacos-hero-row">
+                <div class="single-espacos-copy">
+                  <span class="single-section-kicker">Nossos Espaços</span>
+                  <h2>Ambientes <em>que acolhem e educam</em></h2>
+                  <p>Cada espaço do Vilarejo do Ipê é pensado com intenção, beleza e significado. Aqui, o ambiente é um parceiro na aprendizagem, convida à exploração e respeita o tempo de cada infância.</p>
+                  <aside class="home-quote espacos-mini-quote">
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p>Espaços que acolhem infâncias e semeiam futuros.</p>
+                    <i class="quote-bar" aria-hidden="true"></i>
+                    ${aboutBotanical()}
+                  </aside>
+                </div>
+
+                <figure class="organic-feature-photo single-espacos-photo">
+                  <img src="images/Brincadeiras no jardim ensolarado.png" alt="Crianças brincando e explorando flores no jardim ensolarado do Vilarejo do Ipê" />
+                </figure>
+              </div>
+
+              <div class="espacos-grid">
+                <article class="espaco-item">
+                  <div class="espaco-media space-photo has-photo"><img class="pos-sala" src="images/sala_referencia.jpeg" alt="Sala de referência acolhedora com crianças brincando com blocos de madeira e materiais naturais" /></div>
+                  <div class="espaco-head"><i class="espaco-badge badge-honey">${valueIcon("house")}</i><h3>Salas de Referência</h3></div>
+                  <p>Ambientes acolhedores, organizados no ritmo da infância, que estimulam a autonomia, promovem escolhas e fortalecem o sentimento de pertencimento.</p>
+                </article>
+
+                <article class="espaco-item">
+                  <div class="espaco-media space-photo has-photo"><img style="object-position:center 42%" src="images/atelier.jpeg" alt="Proposta de ateliê com materiais naturais, pigmentos, peneiras e utensílios organizados sobre papel" /></div>
+                  <div class="espaco-head"><i class="espaco-badge badge-peach">${valueIcon("palette")}</i><h3>Ateliê</h3></div>
+                  <p>Um laboratório vivo de criação e expressão, onde diferentes linguagens, materiais naturais e pesquisas estéticas se encontram.</p>
+                </article>
+
+                <article class="espaco-item">
+                  <div class="espaco-media space-photo yard" role="img" aria-label="Espaço reservado para foto do Quintal Externo"><span class="photo-hint">Foto da escola</span></div>
+                  <div class="espaco-head"><i class="espaco-badge badge-olive">${valueIcon("listenLeaf")}</i><h3>Quintal Externo</h3></div>
+                  <p>Integração com a natureza, movimento livre e exploração da terra, da água e dos ciclos naturais. Um cenário constante para investigações.</p>
+                </article>
+
+                <article class="espaco-item">
+                  <div class="espaco-media space-photo has-photo"><img style="object-position:center 48%" src="images/espacos_brincar_explorar.jpeg" alt="Mesa ao ar livre com folha grande, flores, barro, peneira e águas coloridas para exploração infantil" /></div>
+                  <div class="espaco-head"><i class="espaco-badge badge-sky">${valueIcon("sprout")}</i><h3>Espaços de Brincar e Explorar</h3></div>
+                  <p>Cantinhos pensados para a imaginação, a experimentação e as múltiplas formas de aprender.</p>
+                </article>
+
+                <article class="espaco-item">
+                  <div class="espaco-media space-photo path" role="img" aria-label="Espaço reservado para foto das Áreas de Convivência"><span class="photo-hint">Foto da escola</span></div>
+                  <div class="espaco-head"><i class="espaco-badge badge-olive-soft">${valueIcon("people")}</i><h3>Áreas de Convivência</h3></div>
+                  <p>Lugares que favorecem encontros afetuosos entre diferentes idades e o aprendizado social, cognitivo e emocional.</p>
+                </article>
+
+                <aside class="espaco-poetic-card">
+                  <span class="poetic-leaf" aria-hidden="true">${valueIcon("listenLeaf")}</span>
+                  <p>Aqui, cada<br>cantinho tem<br>uma história<br>a contar. ${handHeart("poetic-heart")}</p>
+                  ${handUnderline("poetic-underline")}
+                  ${visitBotanical()}
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================
+               5. CONVITE FINAL ÚNICO + RODAPÉ
+               ================================================= -->
+          <section class="home-visit escola-visit">
+            <svg class="home-wave home-wave-top" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M760 32 C1030 56 1255 18 1440 32 L1440 78 C1255 46 1045 72 760 32 Z" fill="#efb5a1" opacity="0.9"/>
+              <path d="M0 58 C260 14 520 6 820 34 C1070 56 1265 18 1440 32 L1440 0 L0 0 Z" fill="#ffffff"/>
+            </svg>
+            ${visitLeftFoliage()}
+            <div class="home-visit-inner">
+              <div class="home-visit-copy">
+                <h2>Venha nos conhecer!</h2>
+                <p>Agende uma visita e descubra de perto o Vilarejo do Ipê.<br>Será um prazer receber sua família!</p>
+                ${visitFlourishSvg()}
+              </div>
+              <div class="home-visit-cta">
+                ${cta()}
+              </div>
+              <div class="home-script">
+                <p>Infâncias<br>que florescem ${handHeart("script-heart-sm")}</p>
+                ${handUnderline("script-underline-sm")}
+              </div>
+            </div>
+            <svg class="home-wave home-wave-bottom" viewBox="0 0 1440 136" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 46 C260 76 540 80 840 56 C1095 36 1285 16 1440 4 L1440 136 L0 136 Z" fill="#f7ce87"/>
+              <path d="M980 96 C1130 62 1295 32 1440 18 L1440 136 L920 136 Z" fill="#c3d6df"/>
+              <path d="M0 102 C160 60 320 66 500 98 C710 134 980 124 1200 104 C1310 94 1390 84 1440 76 L1440 136 L0 136 Z" fill="#ffffff"/>
+            </svg>
+            ${visitBotanical()}
+          </section>
+
+          <footer class="site-footer">
+            <a class="footer-brand" href="#inicio"><img src="images/logo_horizontal.png" alt="Vilarejo do Ipê Educação Infantil" /></a>
+            <span class="footer-sep" aria-hidden="true"></span>
+            <p class="footer-tagline"><span class="footer-dash" aria-hidden="true"></span>Mais que uma escola, uma comunidade de acolhimento.</p>
+            <div class="socials">
+              <a class="social-icon" data-config="instagramUrl" href="#" aria-label="Instagram">${uiIcon("instagram")}</a>
+              <a class="social-icon" data-config="whatsappUrl" href="#" aria-label="WhatsApp">${uiIcon("whatsapp")}</a>
+              <span class="footer-sep social-sep" aria-hidden="true"></span>
+              <a class="social-location" data-config="mapsUrl" href="#" aria-label="Localização">${uiIcon("pin")}<span>Curitiba - PR</span></a>
+            </div>
+          </footer>
+        </main>
+
+        <button class="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">${uiIcon("arrowUp")}</button>
+      `;
+
+      /* Menu mobile: abre/fecha e fecha automaticamente ao escolher uma seção */
+      const headerEl = document.querySelector(".header");
+      const menuBtn = document.querySelector(".menu-toggle");
+      menuBtn.addEventListener("click", () => {
+        headerEl.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", headerEl.classList.contains("open"));
+      });
+
+      const navLinks = Array.from(document.querySelectorAll("nav a[data-section]"));
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          headerEl.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* Scroll-spy: destaca automaticamente a seção ativa na barra superior */
+      const sectionEls = sections.map(([id]) => document.getElementById(id)).filter(Boolean);
+      const setActive = (id) => {
+        navLinks.forEach((a) => a.classList.toggle("active", a.dataset.section === id));
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible.length) setActive(visible[0].target.id);
+        },
+        { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] }
+      );
+      sectionEls.forEach((sec) => observer.observe(sec));
+
+      /* Botão voltar ao topo */
+      const topBtn = document.querySelector(".back-to-top");
+      window.addEventListener("scroll", () => {
+        topBtn.classList.toggle("visible", window.scrollY > 460);
+      }, { passive: true });
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* Links oficiais (config.js) */
+      document.querySelectorAll("[data-config]").forEach((link) => {
+        const url = config[link.dataset.config];
+        if (url) {
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } else {
+          link.classList.add("disabled");
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
