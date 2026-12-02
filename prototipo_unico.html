@@ -20,25 +20,114 @@
       scroll-margin-top: 84px;
     }
 
-    /* Sticky header translúcido e limpo para navegação na própria página */
+    /* Sticky header adaptativo: logo vertical grande no topo, horizontal nítida ao rolar */
     .header.header-single {
       position: sticky;
       top: 0;
-      height: 78px;
-      background: rgba(255, 255, 255, 0.94);
+      height: 86px;
+      background: #ffffff;
+      box-shadow: none;
+      z-index: 40;
+      transition: background-color 0.28s ease, box-shadow 0.28s ease, height 0.28s ease;
+    }
+
+    .header.header-single.scrolled {
+      height: 82px;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 2px 16px rgba(145, 122, 87, 0.08);
-      z-index: 40;
+      box-shadow: 0 3px 18px rgba(145, 122, 87, 0.1);
     }
 
     .header-single .brand {
-      width: 210px;
-      height: 70px;
+      width: 230px;
+      height: 86px;
+      position: relative;
+      align-items: flex-start;
+      z-index: 45;
     }
 
-    .header-single .brand img {
-      height: 64px;
+    .header-single .brand .logo-full {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: auto;
+      height: 158px;
+      max-width: none;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transform-origin: top left;
+      transition: opacity 0.25s ease, transform 0.28s ease;
+    }
+
+    .header-single .brand .logo-compact {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: auto;
+      height: 76px;
+      max-width: 235px;
+      object-fit: contain;
+      object-position: left center;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      transform: translateY(-50%) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.28s ease;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .header-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(135, 134, 96, 0.16);
+      color: var(--olive-deep);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .header-whatsapp:hover {
+      background: var(--olive);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .header-whatsapp svg {
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .header-single.scrolled .brand {
+      height: 82px;
+      align-items: center;
+    }
+
+    .header-single.scrolled .brand .logo-full {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.9);
+      pointer-events: none;
+    }
+
+    .header-single.scrolled .brand .logo-compact {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+      pointer-events: auto;
     }
 
     /* Hero da página única com CTA secundário suave para explorar */
@@ -55,7 +144,7 @@
     }
 
     .single-hero .home-hero-copy {
-      padding-top: 64px;
+      padding-top: 94px;
     }
 
     /* --- CAPÍTULO 2: A ESCOLA (branco) --- */
@@ -170,23 +259,51 @@
 
     .organic-feature-note {
       position: absolute;
-      top: 18px;
-      right: 22px;
+      top: 14px;
+      right: 18px;
       z-index: 2;
       color: #ffffff;
       font-family: 'Caveat', cursive;
-      font-size: clamp(24px, 2vw, 30px);
+      font-size: clamp(20px, 1.65vw, 24px);
       font-weight: 600;
-      line-height: 1.05;
+      line-height: 1.04;
       text-align: right;
-      transform: rotate(-3.5deg);
-      text-shadow: 0 2px 10px rgba(38, 30, 18, 0.58);
+      transform: rotate(-3deg);
+      text-shadow: 0 2px 8px rgba(38, 30, 18, 0.6);
       pointer-events: none;
+    }
+
+    .organic-feature-note .script-heart-sm {
+      width: 17px;
+      height: 16px;
     }
 
     .organic-feature-note .script-underline-sm {
       margin-left: auto;
-      width: 96px;
+      width: 76px;
+      height: 11px;
+    }
+
+    .single-proposta-photo::after {
+      background: linear-gradient(0deg, rgba(42, 32, 18, 0.58) 0%, rgba(42, 32, 18, 0) 38%);
+    }
+
+    .single-proposta-photo .organic-feature-note {
+      top: auto;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      max-width: none;
+      text-align: center;
+      font-size: clamp(19px, 1.65vw, 23px);
+      line-height: 1.08;
+      transform: rotate(-1deg);
+    }
+
+    .single-proposta-photo .organic-feature-note .script-underline-sm {
+      margin: 2px auto 0;
+      width: 112px;
+      height: 10px;
     }
 
     .single-escola-quote {
@@ -376,23 +493,17 @@
 
     .single-espacos-hero-row {
       display: grid;
-      grid-template-columns: 0.96fr 1.04fr;
+      grid-template-columns: 1.18fr 0.82fr;
       gap: clamp(28px, 4.8vw, 60px);
       align-items: center;
       margin-bottom: 48px;
     }
 
-    .single-espacos-copy .espacos-mini-quote {
-      margin-top: 22px;
+    .single-espacos-hero-row .espacos-mini-quote {
+      margin-top: 0;
+      width: 100%;
       max-width: 440px;
-    }
-
-    .single-espacos-photo {
-      aspect-ratio: 16 / 10.2;
-    }
-
-    .single-espacos-photo img {
-      object-position: 54% 62%;
+      justify-self: end;
     }
 
     /* Botão flutuante discreto "Voltar ao topo" */
@@ -441,17 +552,44 @@
 
     /* Responsivo página única */
     @media (max-width: 960px) {
-      .header.header-single {
-        height: 68px;
+
+      .header.header-single,
+      .header.header-single.scrolled {
+        height: 74px;
       }
 
-      .header-single .brand {
-        width: auto;
-        height: 58px;
+      .header-single .brand,
+      .header-single.scrolled .brand {
+        width: 195px;
+        height: 74px;
+        align-items: center;
       }
 
-      .header-single .brand img {
-        height: 52px;
+      .header-single .brand .logo-full {
+        display: none;
+      }
+
+      .header-single .brand .logo-compact {
+        opacity: 1;
+        height: 62px;
+        transform: translateY(-50%) scale(1);
+        pointer-events: auto;
+      }
+
+      .single-hero .home-hero-copy {
+        padding-top: 38px;
+      }
+
+      .header-actions {
+        margin-left: auto;
+      }
+
+      .header-actions .button {
+        display: none;
+      }
+
+      .header-single .menu-toggle {
+        margin-left: 4px;
       }
 
       .single-escola-grid,
@@ -714,13 +852,17 @@
       document.querySelector("#site-unico").innerHTML = `
         <header class="header header-single">
           <a class="brand" href="#inicio" aria-label="Vilarejo do Ipê, voltar ao início">
-            <img src="images/logo_horizontal.png" alt="Vilarejo do Ipê Educação Infantil" />
+            <img class="logo-full" src="images/logo.jpeg" alt="Vilarejo do Ipê Educação Infantil" />
+            <img class="logo-compact" src="images/logo_horizontal.png" alt="Vilarejo do Ipê Educação Infantil" />
           </a>
-          <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">${uiIcon("menu")}</button>
           <nav aria-label="Navegação da página">
             ${sections.map(([id, label], i) => `<a class="${i === 0 ? "active" : ""}" data-section="${id}" href="#${id}">${label}</a>`).join("")}
           </nav>
-          ${cta("Agende uma visita", "plain")}
+          <div class="header-actions">
+            <a class="header-whatsapp" data-config="whatsappUrl" href="#" aria-label="Fale conosco no WhatsApp" title="WhatsApp: (41) 99671-8616">${uiIcon("whatsapp")}</a>
+            ${cta("Agende uma visita", "plain")}
+          </div>
+          <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">${uiIcon("menu")}</button>
         </header>
 
         <main class="home single-page">
@@ -832,9 +974,9 @@
             <div class="single-proposta-intro">
               <div class="home-container single-proposta-grid">
                 <figure class="organic-feature-photo single-proposta-photo">
-                  <img src="images/Exploradores Mirins da Natureza.png" alt="Crianças explorando folhas e elementos naturais com lupa junto à educadora" />
+                  <img src="images/Descobertas da Natureza entre Amigos.png" alt="Crianças explorando folhas e elementos naturais com lupa ao ar livre entre amigos" />
                   <figcaption class="organic-feature-note">
-                    <span>Grandes descobertas<br>começam com perguntas ${handHeart("script-heart-sm")}</span>
+                    <span>Grandes descobertas começam com perguntas ${handHeart("script-heart-sm")}</span>
                     ${handUnderline("script-underline-sm")}
                   </figcaption>
                 </figure>
@@ -905,7 +1047,7 @@
                     <div class="space-card-body"><span class="space-accent" aria-hidden="true"></span><h3>Brincar com intenção</h3><p>O jogo livre como fonte de descobertas e aprendizagens significativas.</p></div>
                   </article>
                   <article class="space-card space-peach">
-                    <div class="space-photo play" role="img" aria-label="Placeholder para foto de escuta sensível"><span class="photo-hint">Foto da escola</span></div>
+                    <div class="space-photo has-photo"><img style="object-position:center 38%" src="images/escuta_sensivel.jpg" alt="Educadora agachada à altura das crianças ouvindo com atenção enquanto observam uma flor amarela e um caderno de natureza" /></div>
                     <div class="space-card-body"><span class="space-accent" aria-hidden="true"></span><h3>Escuta sensível</h3><p>Educadores que observam, acolhem e ampliam as hipóteses infantis.</p></div>
                   </article>
                 </div>
@@ -928,17 +1070,14 @@
                   <span class="single-section-kicker">Nossos Espaços</span>
                   <h2>Ambientes <em>que acolhem e educam</em></h2>
                   <p>Cada espaço do Vilarejo do Ipê é pensado com intenção, beleza e significado. Aqui, o ambiente é um parceiro na aprendizagem, convida à exploração e respeita o tempo de cada infância.</p>
-                  <aside class="home-quote espacos-mini-quote">
-                    <span class="quote-mark" aria-hidden="true">“</span>
-                    <p>Espaços que acolhem infâncias e semeiam futuros.</p>
-                    <i class="quote-bar" aria-hidden="true"></i>
-                    ${aboutBotanical()}
-                  </aside>
                 </div>
 
-                <figure class="organic-feature-photo single-espacos-photo">
-                  <img src="images/Brincadeiras no jardim ensolarado.png" alt="Crianças brincando e explorando flores no jardim ensolarado do Vilarejo do Ipê" />
-                </figure>
+                <aside class="home-quote espacos-mini-quote">
+                  <span class="quote-mark" aria-hidden="true">“</span>
+                  <p>Espaços que acolhem infâncias e semeiam futuros.</p>
+                  <i class="quote-bar" aria-hidden="true"></i>
+                  ${aboutBotanical()}
+                </aside>
               </div>
 
               <div class="espacos-grid">
@@ -949,25 +1088,25 @@
                 </article>
 
                 <article class="espaco-item">
-                  <div class="espaco-media space-photo has-photo"><img style="object-position:center 42%" src="images/atelier.jpeg" alt="Proposta de ateliê com materiais naturais, pigmentos, peneiras e utensílios organizados sobre papel" /></div>
+                  <div class="espaco-media space-photo has-photo"><img style="object-position:center 45%" src="images/aletier2.jpeg" alt="Mesa de ateliê com tintas, conta-gotas, peneira, folhas na água e materiais para pesquisa estética" /></div>
                   <div class="espaco-head"><i class="espaco-badge badge-peach">${valueIcon("palette")}</i><h3>Ateliê</h3></div>
                   <p>Um laboratório vivo de criação e expressão, onde diferentes linguagens, materiais naturais e pesquisas estéticas se encontram.</p>
                 </article>
 
                 <article class="espaco-item">
-                  <div class="espaco-media space-photo yard" role="img" aria-label="Espaço reservado para foto do Quintal Externo"><span class="photo-hint">Foto da escola</span></div>
+                  <div class="espaco-media space-photo has-photo"><img style="object-position:center 52%" src="images/quintal_externo.jpg?v=2" alt="Quintal externo sombreado por ipê amarelo com cozinha de lama, troncos de madeira e área de areia e natureza" /></div>
                   <div class="espaco-head"><i class="espaco-badge badge-olive">${valueIcon("listenLeaf")}</i><h3>Quintal Externo</h3></div>
                   <p>Integração com a natureza, movimento livre e exploração da terra, da água e dos ciclos naturais. Um cenário constante para investigações.</p>
                 </article>
 
                 <article class="espaco-item">
-                  <div class="espaco-media space-photo has-photo"><img style="object-position:center 48%" src="images/espacos_brincar_explorar.jpeg" alt="Mesa ao ar livre com folha grande, flores, barro, peneira e águas coloridas para exploração infantil" /></div>
+                  <div class="espaco-media space-photo has-photo"><img class="pos-imaginacao" src="images/Cantinhos pensados para imaginação.jpeg" alt="Crianças criando histórias com folhas secas, sementes, tronco e miniaturas de animais" /></div>
                   <div class="espaco-head"><i class="espaco-badge badge-sky">${valueIcon("sprout")}</i><h3>Espaços de Brincar e Explorar</h3></div>
                   <p>Cantinhos pensados para a imaginação, a experimentação e as múltiplas formas de aprender.</p>
                 </article>
 
                 <article class="espaco-item">
-                  <div class="espaco-media space-photo path" role="img" aria-label="Espaço reservado para foto das Áreas de Convivência"><span class="photo-hint">Foto da escola</span></div>
+                  <div class="espaco-media space-photo has-photo"><img style="object-position:center 55%" src="images/area_convivencia.jpg" alt="Deck de madeira integrado às salas e ao jardim com crianças compartilhando um livro sob o ipê amarelo" /></div>
                   <div class="espaco-head"><i class="espaco-badge badge-olive-soft">${valueIcon("people")}</i><h3>Áreas de Convivência</h3></div>
                   <p>Lugares que favorecem encontros afetuosos entre diferentes idades e o aprendizado social, cognitivo e emocional.</p>
                 </article>
@@ -1062,11 +1201,15 @@
       );
       sectionEls.forEach((sec) => observer.observe(sec));
 
-      /* Botão voltar ao topo */
+      /* Header adaptativo + botão voltar ao topo */
       const topBtn = document.querySelector(".back-to-top");
-      window.addEventListener("scroll", () => {
-        topBtn.classList.toggle("visible", window.scrollY > 460);
-      }, { passive: true });
+      const syncScrollState = () => {
+        const y = window.scrollY;
+        headerEl.classList.toggle("scrolled", y > 60);
+        topBtn.classList.toggle("visible", y > 460);
+      };
+      syncScrollState();
+      window.addEventListener("scroll", syncScrollState, { passive: true });
       topBtn.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
